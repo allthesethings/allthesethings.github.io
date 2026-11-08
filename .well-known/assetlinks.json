@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.allthesethings.twa",
+        "sha256_cert_fingerprints": ["3A:CA:BE:AF:9C:D6:79:C4:CE:74:47:90:5D:C1:A3:31:7F:41:2A:3C:1B:8B:D5:DE:9B:2E:38:BD:1B:BA:EE:2C"]
+      }
+    }]
