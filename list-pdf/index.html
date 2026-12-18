@@ -1,0 +1,1535 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'unsafe-inline'; worker-src 'self' blob:; manifest-src 'self'; font-src blob: data:; img-src 'self' data: blob:; connect-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Лист">
+<meta name="theme-color" content="#006954">
+<meta name="description" content="Создавай, объединяй и сжимай PDF прямо в браузере. Работает без отправки документов на сервер.">
+<title>Лист — Создание, сжатие и объединение PDF</title>
+<link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAABYlAAAWJQFJUiTwAAACrklEQVQ4jZWTWUjUURTGrzr7zH/Ah94SspoZ19zGxha1BVExF8IatzJtcmtMHR33ddQWk0ylkszMyswFDCF6M8IKegliqEzMNjNbnJrJILP44n+nkYZK6IMf37n3cM493MslhBDiPFzvIh1sHGL6DRZpXx2Y3howF6sh6a6EpKsc4rOlEHcUQ3xKD2GbziI6WTDMa8lTEFsxM9gwJ71qANNbC+ZSNSQXKiE5XwFJZxnEHSUQn9ZD1F4IUasOwhP5EDYfguCY1iSoz3YhTL9hSHqlDszlGjA9VTCa3uBvajGO0kJhUy4ERw5C0JgNviFzgEh6aywr+gwIvNGO2Dvd+JfOTI2hzXgTgsYc8OuzwK/NAL9KYybsuPqJ62h9f5tik3ND9hKsBqfv0yatD0bBrzkAXuV+8MrSQCTnyqAbH/mjwXLilaeDV7oPXP1eEPZ21Xd7lp3g90lYcYtTwS3cA05BMgh7u8Ejrf81AVeXAk5eEjjaBBBRSz5cu6po8b3OCnyPD8Fi3AYsxgbhG0tMEBaiWVRY2KHCV5YoFcxRKhgSw0CEx3MhatKiefYW5mM22p30JTxwKZ4PU+JzmNIu/267EkRwOAeChiwUPbwG87YAmvi01Z/6xy2/PNSPuinY6nObffGBZZMvCN+QSZ8lYbSLbtidEORD/a1qHfXZ9Va3aUbpDcKv1lh4FekI6TuKmQAvmnjt72XFz5Oup32t/srHg/pLbw+8YPFyB+GWpg1zS1IhrdRgysfa4LmnO555uFFsmnJT4KlCQeNJuQKTMjkey+U/CE+frOAWpJg4+UkoCg/FI7kCE2tkVlbL8ITFdS3GV9ljdJVhTO7WRn8k0aldOFr1gFPWLrNTRjwcNTvhmBYHh9QYOKREgyRGgagjreyONBN1RD9JjljJlv4ESGaawz0BGDQAAAAASUVORK5CYII=">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" sizes="48x48" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
+<style>:root{color-scheme:light;--green:#006954;--deep:#005643;--text:#172e29;--gray:#5e706a;--line:#dce5df;--mint:#e7f6ef;--tint:#f3faf6;--warn:#98450a;--shadow:0 3px 8px #18352b04,0 1px 2px #18352b05}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--text);background:#f6f8f6;font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+h1,h2,h3,p{margin:0}svg{display:block;flex-shrink:0}
+button,input{font:inherit;color:inherit;background:transparent;border:0;min-width:0;padding:0}
+button{display:inline-flex;justify-content:center;align-items:center;gap:8px;cursor:pointer;border-radius:10px;font-weight:600;transition:background .14s,color .14s,border-color .14s}
+button:active:not(:disabled){transform:translateY(1px)}button:disabled{opacity:.48;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #efa850;outline-offset:3px}
+::selection{background:#ace7cd;color:#133126}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.primary{padding:0 24px;height:49px;line-height:1.2;background:var(--green);color:white;box-shadow:0 1px 2px #142c2340;font-size:16px;border:1px solid #005842}
+.primary:not(:disabled):hover{background:var(--deep)}.plain{padding:8px;color:var(--gray);font-size:14px}
+.plain:not(:disabled):hover{background:var(--mint);color:var(--green)}
+.wrap{max-width:1184px;margin:auto;padding-inline:48px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar,.tools,.brand,.privacy,.foot,.limitTop,.listTop,.recap,.runTop,.dialogBar,.controls,.nav,.actions,.info,.field{display:flex;align-items:center}
+.bar{height:74px;gap:18px}.brand{font-size:25px;letter-spacing:-.9px;gap:11px;font-weight:730}
+.tools{margin-left:auto;gap:19px}.privacy{color:var(--gray);gap:7px;font-size:14px}
+.privacy .icon{color:var(--green);width:18px}.short{display:none}
+#help{color:var(--text);position:relative;padding-inline:10px;margin-right:-10px}
+#help:before{content:"";height:21px;width:1px;background:var(--line);margin-right:11px;position:absolute;left:-9px}
+#back{padding-inline:7px 13px;background:var(--tint);color:var(--green);gap:3px}
+main{padding-top:clamp(34px,6.7vh,74px);padding-bottom:30px}
+h1{font-size:clamp(38px,4vw,48px);line-height:1.13;font-weight:700;letter-spacing:-1.9px}
+.lead{font-size:17px;color:var(--gray);margin:12px 0 32px}
+.space{display:grid;grid-template-columns:minmax(0,1.87fr) minmax(324px,1fr);gap:24px;align-items:start}
+.workspace,.settings,dialog{background:white;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);min-width:0}
+.workspace{align-self:stretch;display:flex;position:relative;flex-direction:column}
+.dropArea{flex:1;margin:13px;border:1.6px dashed #9fc5b5;border-radius:15px;background:#f8fcf9;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:24px 12px 40px;transition:background .2s,border-color .2s}
+.dropArea:hover{background:#f2faf6;border-color:var(--green)}
+.art{position:relative;width:min(342px,95%);margin-bottom:13px}
+.art:before{content:'';position:absolute;inset:-10% -14%;background-image:radial-gradient(#9fcaba .95px,transparent 1.15px);background-size:15px 15px;mask-image:radial-gradient(ellipse,#0008 5%,#0007 46%,transparent 73%)}
+.art svg{position:relative;width:100%}
+h2,legend{font-size:20px;line-height:1.3;font-weight:660;letter-spacing:-.48px}
+.dropArea h2{font-size:25px;letter-spacing:-.7px;text-align:center}
+.dropArea p{margin:7px 0 23px;color:var(--gray);text-align:center}
+#pick{padding-inline:26px}#pick .icon{width:22px;height:22px}
+.dropNotice{display:grid;place-items:center;position:absolute;inset:10px;border-radius:15px;font-size:20px;background:#e6f7eff5;border:2px dashed var(--green);color:var(--green);font-weight:650;z-index:5;text-align:center;padding:15px;pointer-events:none}
+.settings{padding:25px;position:sticky;top:15px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{padding:0;margin:0 0 17px}
+.choices{display:grid;gap:7px}
+.choices label{display:grid;grid-template-columns:30px minmax(0,1fr) 18px;align-items:center;gap:12px;cursor:pointer;position:relative;padding:11px 14px 12px;border:1px solid transparent;border-radius:13px;line-height:1.3}
+.choices label:hover{background:#f6f8f6}
+.choices label:has(:checked){background:#ecf8f2;border-color:#33947c;box-shadow:inset 0 0 0 .4px #33947c}
+.choices label:has(:focus-visible){outline:3px solid #efa850;outline-offset:2px}
+.choices input{position:absolute;width:1px;height:1px;opacity:0}
+.choices label b{display:block;font-weight:650;font-size:16px}
+small{display:block;color:var(--gray);font-size:13px;line-height:1.4;margin-top:3px}
+.dot{width:18px;height:18px;border:1.5px solid #aebfb7;border-radius:50%;background:white}
+:checked~.dot{border:5px solid var(--green)}
+.meter{height:26px;width:28px;display:flex;align-items:end;gap:4px;justify-content:center;padding-bottom:3px}
+.meter i{background:var(--green);width:5px;border-radius:1.6px;height:9px}
+.meter i+i{height:15px}.meter i+i+i{height:21px}
+.choices label:first-child i+i,.choices label:nth-child(2) i:last-child{background:#c9dbd2}
+.limitTop{border-top:1px solid var(--line);padding-top:17px;margin:17px 0 11px;justify-content:space-between;font-size:15px;font-weight:650}
+.number{display:flex;align-items:center;gap:6px;min-width:0;font-size:14px;color:var(--gray);font-weight:400;background:white;border-radius:9px;border:1px solid #cedbd5;padding:6px 10px}
+.number:focus-within,.field:focus-within{border-color:var(--green);box-shadow:0 0 0 3px #00856516}
+.number input{width:62px;outline:none;color:var(--text);font-weight:600;text-align:right}
+.number input:placeholder-shown{width:90px;text-align:center}.number input:placeholder-shown+span{display:none}
+.name:not(:focus){text-overflow:ellipsis}
+.number:has([aria-invalid=true]){border-color:#b03b24}
+#presets{display:flex;gap:6px}#presets button{border:1px solid var(--line);font-size:13px;border-radius:8px;padding:7px 0;color:#465c54;flex:1;white-space:nowrap;font-weight:550}
+#presets button:not(:disabled):hover{border-color:#5eab92}#presets [aria-pressed=true]{background:var(--mint);border-color:#a2d3bf;color:var(--green)}
+#start{margin-top:24px;width:100%}#start:disabled{opacity:1;color:#849690;background:#e7ede9;border-color:transparent;box-shadow:none}
+#run{margin-top:18px}.runTop{justify-content:space-between;font-size:14px}.runTop button{color:var(--warn)}
+progress{width:100%;height:9px;border-radius:8px;border:0;overflow:hidden;accent-color:var(--green);background:var(--mint)}
+progress::-webkit-progress-bar{background:var(--mint)}progress::-webkit-progress-value{background:var(--green);border-radius:8px;transition:width .15s}
+#limitMessage,#message{margin-top:12px;font-size:13px;color:var(--gray)}#limitMessage,.warning{color:var(--warn)!important}#message{font-weight:550;color:var(--green)}
+.foot{font-size:13.5px;line-height:1.5;color:var(--gray);gap:9px;margin:20px 2px 0}.foot svg{width:17px}
+#queue{display:flex;flex-direction:column;flex:1;min-width:0}
+.listTop{gap:4px;padding:18px 22px 15px}.listTop h2{margin-right:auto}.listTop #add{color:var(--green);gap:5px}
+#rows{padding:0 22px 15px}
+article{display:flex;align-items:center;gap:13px;padding:18px 0;border-top:1px solid #e7ede9}
+.mini{width:40px;height:51px;flex-shrink:0;border:1px solid #f6c6bf;border-radius:6px;background:#fff2f0;position:relative}
+.mini:before{content:'';position:absolute;right:-1px;top:-1px;border:6px solid #fcd4cc;border-top-color:white;border-right-color:white;border-bottom-left-radius:3px}
+.mini span{background:#e85647;color:white;font:700 11px/1.5 Arial;letter-spacing:.5px;padding:0 5px;position:relative;top:4px;left:-4px;border-radius:3px}
+.middle{min-width:0;flex:1}
+.field{background:white;padding-left:9px;border-radius:9px;border:1px solid #dfe7e2}
+.name{cursor:text;padding:7px 0;width:100%;font-size:14px;font-weight:600;outline:none!important}
+.field span{font-size:14px;color:var(--gray);margin-left:3px}
+.field .icon{width:16px;height:16px}
+.info{flex-wrap:wrap;font-size:13px;color:var(--gray);margin:6px 0 0 4px;gap:4px 8px;font-variant-numeric:tabular-nums}
+.info b{color:var(--text)}.delta{border-radius:6px;background:#e0f6ea;color:var(--green);padding:1px 6px;font-weight:650;font-size:12px}
+.details{font-size:13px;margin:5px 0 0 4px;color:var(--gray)}
+.actions{gap:4px}.save{color:var(--green);background:var(--tint)}.ready .save{background:var(--green);color:white}.ready .save:hover{background:var(--deep);color:white}
+.remove:not(:disabled):hover,#clear:not(:disabled):hover{color:#b53024;background:#fff0ec}
+.recap{margin:auto 14px 14px;background:#f1f8f4;border-radius:14px;padding:16px;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.recap .primary{font-size:14px;height:42px;padding-inline:15px}#totals{font-weight:650}#totals .delta{margin-left:7px}#batch{max-width:38ch}
+dialog{padding:0;color:inherit;max-height:92dvh;width:min(94vw,570px);max-width:96vw;overflow:hidden}
+dialog::backdrop{background:#112e29a3}
+dialog[open]{display:flex;flex-direction:column}
+.dialogBar,.controls{padding:12px 18px;justify-content:space-between;border-bottom:1px solid var(--line);gap:10px}
+.guide{padding:20px 24px;overflow:auto;line-height:1.55}.guide p{color:#425a51;margin-top:7px}.guide h3{margin-top:22px;font-size:17px}.guide h3:first-child{margin:0}.guide details{margin-top:24px;color:var(--gray)}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px}
+#viewer{width:min(95vw,1050px);height:92dvh;border:0}
+#viewName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#viewer .exit{flex-shrink:0}
+.controls{flex-wrap:wrap;padding:9px 16px;font-size:14px}
+#versions{display:flex;gap:3px;background:#edf2ef;padding:3px;border-radius:11px}
+#versions button{padding:6px 12px;color:var(--gray);border-radius:8px}#versions [aria-pressed=true]{background:white;box-shadow:0 1px 4px #18352b15;color:var(--green)}
+.nav{font-variant-numeric:tabular-nums;gap:4px}.nav span{min-width:49px;text-align:center;white-space:nowrap}
+#viewport{flex:1;min-height:0;overflow:auto;background:#e5ebe8;position:relative;overscroll-behavior:contain}
+canvas{display:block;box-shadow:0 1px 8px #1e3c3430;margin:12px auto}
+#loading{position:absolute;inset:0;display:grid;place-items:center;background:#e5ebe8dc;text-align:center;padding:16px}
+#toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:var(--text);color:white;padding:13px 20px;box-shadow:0 6px 26px #16221922;border-radius:12px;z-index:20;width:max-content;max-width:92vw}
+@media(min-width:861px) and (max-height:820px){
+ .bar{height:62px}main{padding-top:28px;padding-bottom:16px}h1{font-size:40px}.lead{margin:8px 0 22px}
+ .settings{padding:21px 23px}.choices label{padding-block:9px}#start{margin-top:20px}.foot{margin-top:14px}
+}
+@media(max-width:1060px){
+ .wrap{padding-inline:26px}.space{gap:16px}.settings{padding:21px 18px}
+ .listTop{padding-inline:14px}#rows{padding-inline:15px}
+ article{gap:10px}.actions{gap:0}.actions button{padding:7px}.mini{width:32px;height:44px}.mini span{font-size:10px}
+}
+@media(max-width:860px){
+ .wrap{max-width:714px;padding-inline:22px}.bar{height:63px}.space{grid-template-columns:minmax(0,1fr);gap:16px}
+ main{padding-block:28px}h1{font-size:38px}.lead{font-size:16px;margin:8px 0 22px}
+ .dropArea{margin:9px;padding:20px 10px 24px}.art{width:215px;margin-bottom:4px}.dropArea h2{font-size:21px}.dropArea p{font-size:14px;margin:5px 0 15px}
+ .settings{position:static;padding:20px}.choices{grid-template-columns:repeat(3,minmax(0,1fr))}.choices label{display:flex;flex-direction:column;align-items:start;gap:9px;padding:12px}.dot{position:absolute;top:15px;right:13px}
+ .meter{height:21px;transform:scale(.85);transform-origin:left center}
+ .foot{align-items:start;margin-top:16px}.actions{gap:2px}legend{margin-bottom:13px}
+}
+@media(max-width:620px){
+ .wrap{padding-inline:15px}.brand{font-size:22px;gap:7px}.brandMark{width:34px;height:34px}
+ .bar{height:58px;gap:8px}.tools{gap:10px}
+ #help span,#help:before,.privacy span{display:none}
+ .privacy .short{display:inline}.privacy{font-size:13px;gap:5px}
+ body:has(#back:not([hidden])) .brand{display:none}
+ main{padding-top:21px}h1{font-size:34px;letter-spacing:-1.25px}.lead{font-size:15px;margin-bottom:17px}
+ .settings,.workspace,dialog{border-radius:17px}
+ .dropArea{padding:14px 6px 19px;margin:7px;border-radius:12px}
+ .dropArea p{margin:3px 0 13px}.art{width:178px}.primary{height:46px}
+ .settings{padding:17px 15px}legend,.listTop h2{font-size:18px}.choices label{padding:11px 9px}
+ .choices label b{font-size:14px}.choices small{display:none}.meter{height:17px;width:22px;transform:scale(.72)}.dot{top:9px;right:9px;width:16px;height:16px}
+ .limitTop{margin:14px 0 9px;padding-top:13px}#presets{gap:5px}#presets button{font-size:12px;padding:8px 0}#start{margin-top:16px}
+ .name,.number input{font-size:16px}
+ .listTop{padding:9px 12px}.listTop .plain{font-size:13px;padding:7px 5px}
+ #rows{padding-inline:12px;padding-bottom:0}article{display:block;position:relative;padding:11px 0 13px}
+ .actions{position:absolute;right:0;top:56px}.actions button{padding:7px}.mini{display:none}
+ .info{padding-right:110px;min-height:34px;gap:2px 5px;margin-left:1px;font-size:12px}.details{margin-left:1px}.delta{font-size:11px}
+ .recap{margin:0 9px 9px;padding:12px;gap:10px}.recap .primary{height:40px;padding-inline:11px}
+ #batch{font-size:12px}#totals{font-size:14px}#viewer{height:97dvh;max-height:97dvh}.dialogBar{padding:8px 11px}
+ .controls{gap:3px;padding:6px 8px}#versions{width:100%;justify-content:center}#versions button{flex:1}
+ .nav{gap:1px}.nav button{padding:7px}.guide{padding:15px}
+ .foot{font-size:13px}.art:before{inset:-4% -24%}
+}
+@media(max-width:360px){.wrap{padding-inline:10px}.choices{gap:4px}.choices label{padding:9px 5px}.choices label b{font-size:13px}.settings{padding:14px 11px}.actions button{padding:6px}.info{padding-right:98px}.art:before{inset:0 -10%}.listTop{gap:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#modes{display:flex;align-items:stretch;gap:4px;padding:4px;background:#eef3f0;border-radius:13px;margin-left:20px}
+#modes button{min-height:36px;font-size:14px;white-space:nowrap;padding:6px 15px;gap:8px;color:#51655e}
+#modes button:hover{color:var(--green)}
+#modes .icon{width:18px;height:18px}
+#modes button[aria-pressed=true]{background:var(--green);box-shadow:0 1px 4px #18352b1a;color:white}
+#modes button{transition:none}
+#modes button[aria-pressed=true] [id$=Badge]{background:#ffffff30;color:white}
+#modes [id$=Badge]{font-size:12px;padding:0 5px;line-height:20px;min-width:20px;border-radius:8px;color:var(--green);background:#d6eee4;font-variant-numeric:tabular-nums}
+#photoSettings>label,#photoSettings legend{font-size:15px;line-height:1.4;font-weight:620;letter-spacing:normal;margin:0 0 8px;display:block}
+#photoSettings>label,#photoSettings fieldset{margin-top:19px}
+#photoSettings .field{padding-inline:13px 3px;border-radius:10px}
+#pictureName{font-size:15px;font-weight:500;line-height:1.7}
+#photoSettings .field .icon{width:17px;height:17px}
+#orientationHint{margin-top:7px}
+.switcher{display:flex;gap:6px}
+.switcher label{flex:1;cursor:pointer;position:relative;text-align:center;border-radius:10px;display:flex;justify-content:center;align-items:center;min-height:40px;border:1px solid var(--line);font-size:14px;font-weight:560;color:var(--gray);padding:5px 3px}
+.switcher label:hover{border-color:#72af9f}
+.switcher label:has(:checked){border-color:#399b80;background:#ecf8f2;color:var(--green)}
+.switcher label:has(:focus-visible){outline:3px solid #efa850;outline-offset:2px}
+.switcher input{position:absolute;width:1px;height:1px;opacity:0}
+.photoTotals,#undoBar,#processing,.arrange{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.photoTotals{border-top:1px solid var(--line);padding-top:11px;margin:21px 0 13px;font-size:14px;color:var(--gray);flex-wrap:wrap}
+#previewPhotos{margin-right:-6px;color:var(--green);gap:5px}
+#pictureSize:not(.empty){color:var(--text);font-weight:600}
+#downloadPhotos,#toCompressor{width:100%}
+#downloadPhotos:disabled{opacity:1;color:#81948c;background:#e7ede9;box-shadow:none;border-color:transparent}
+#toCompressor{color:var(--green);margin:9px 0 -7px;min-height:40px}
+#photoMessage{color:var(--green);margin:14px 0 2px;overflow-wrap:anywhere}
+#pickPics{padding-inline:25px}#pickPics .icon{height:22px;width:22px}
+#addPics,#undoPhoto,#jumpPhotos{color:var(--green);gap:5px}
+#clearPics:hover,#stopPhotos,.deletePic:hover:not(:disabled){color:#ad3625;background:#fff0ec}
+#photoList{min-width:0}
+#photoList .listTop{padding-bottom:3px}
+#photoList .arrange{padding:0 23px 15px;font-size:13px;color:var(--gray)}
+#jumpPhotos{display:none;white-space:nowrap}
+#photoGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(181px,100%),1fr));gap:13px;padding:0 22px 22px}
+#photoGrid:has(> .photoCard:only-child){grid-template-columns:minmax(0,1fr)}
+.photoCard{border:1px solid var(--line);border-radius:15px;padding:9px;min-width:0;background:#fff;cursor:grab;position:relative}
+.photoCard.dragging{opacity:.42}
+.photoCard.target{background:var(--mint);outline:2px solid #168b74}
+.picZoom{position:relative;width:100%;height:164px;overflow:hidden;background:#eff3f0;cursor:zoom-in;border-radius:9px}
+.picZoom canvas{height:calc(100% - 14px);width:calc(100% - 14px);object-fit:contain;pointer-events:none;margin:0;box-shadow:none}
+.photoCard:only-child .picZoom{height:300px}
+.picZoom b,.picZoom svg{position:absolute;border-radius:8px;top:7px;box-shadow:0 1px 3px #153c2f24;display:grid;place-items:center}
+.picZoom b{left:7px;min-width:26px;height:26px;font-size:13px;font-weight:650;color:white;background:#075d4a;padding:0 6px}
+.picZoom svg{right:7px;padding:5px;width:27px;height:27px;background:#fffe;color:var(--green)}
+.picName{font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin:7px 3px 4px;color:#496158}
+.picActions{display:flex;align-items:center;justify-content:space-between;gap:3px}
+.picActions .icon{width:18px;height:18px}
+.picActions button{flex:1;padding:7px 3px;color:#39594e}
+.picActions button:disabled{opacity:.28}
+#processing,#undoBar{border-radius:12px;color:var(--green);background:var(--tint);margin:0 14px 14px;padding:6px 10px 6px 14px;font-size:14px}
+#processing{position:sticky;bottom:16px;box-shadow:0 2px 6px #14392915;z-index:2}
+#processing button,#undoBar button{white-space:nowrap}
+#photoBoard[aria-busy=true] .photoCard{opacity:.67}
+#photoBoard[aria-busy=true] #photoDrop{cursor:default}
+#photoBoard[aria-busy=true] #photoGrid{pointer-events:none}
+@media(min-width:861px) and (max-height:820px){
+ #photoSettings>label,#photoSettings fieldset{margin-top:14px}
+ .photoTotals{margin:16px 0 12px;padding-top:8px}
+}
+@media(max-width:1060px){
+ #modes{margin-left:7px}
+ #modes button{padding-inline:11px}
+ #photoGrid{padding-inline:14px;gap:10px}
+ #photoList .arrange{padding-inline:15px}
+ .privacy span{display:none}.privacy .short{display:inline}
+}
+@media(max-width:860px){
+ #jumpPhotos{display:inline-flex}
+ #photoList .arrange{padding-bottom:9px}
+ #modes button{padding:5px 9px;gap:6px}
+ .tools{gap:7px}#help span,#help:before{display:none}
+ .bar{gap:9px}
+ #photoGrid{grid-template-columns:repeat(auto-fit,minmax(min(162px,100%),1fr))}
+ #photoSettings{scroll-margin:12px}
+ #photoSettings>label,#photoSettings fieldset{margin-top:13px}
+ .photoTotals{margin:14px 0 9px;padding-top:8px}
+}
+@media(max-width:640px){
+ .bar{height:auto;flex-wrap:wrap;row-gap:7px;padding-block:9px 10px}
+ #modes{order:10;width:100%;margin:0;padding:3px}
+ #modes button{flex:1;min-height:36px;font-size:14px;padding-inline:4px}
+ #modes .icon{width:17px;height:17px}
+ #photoDrop p{max-width:245px}
+ #photoList .arrange{padding-inline:13px;font-size:12px;line-height:1.3}
+ #photoGrid{padding:0 10px 12px;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .photoCard{padding:6px;border-radius:12px}
+ .photoCard:only-child .picZoom{height:235px}
+ .picName{font-size:12px;margin:4px 2px}
+ .picActions{gap:1px}
+ .picActions button{padding:8px 0;min-height:36px}
+ .picActions .icon{width:17px;height:17px}
+ .picZoom{height:clamp(125px,39vw,184px)}
+ .picZoom b,.picZoom svg{top:4px}.picZoom b{left:4px;min-width:23px;height:23px}.picZoom svg{right:4px;width:24px;height:24px;padding:4px}
+ #processing,#undoBar{margin:0 8px 9px;padding:5px 8px 5px 12px;font-size:13px}
+ #pictureName{font-size:16px}
+}
+@media(max-width:355px){
+ #modes button{font-size:13px;gap:4px}.photoTotals{font-size:13px}
+ #modes svg{display:none}
+ #photoList .listTop{padding-inline:9px}
+ .picActions .icon{width:16px;height:16px}
+}
+
+#photosToMerge,#queueToMerge{width:100%;margin:7px 0 -7px;min-height:40px;color:var(--green)}
+#queueToMerge{margin:0 0 12px;width:calc(100% - 28px);align-self:center}
+#mergeDrop p{max-width:38ch;text-wrap:balance}
+#mergeDrop .art{width:min(310px,95%)}
+#mergeSettings>label,.rangeLabel label{font-size:15px;font-weight:620;letter-spacing:normal}
+#mergeSettings>label{display:block;margin:20px 0 8px}
+#mergeSettings .field{padding-inline:13px 3px;border-radius:10px}
+#mergeName{font-size:15px;font-weight:500;line-height:1.75}
+.rangeLabel,.pageTop,.mergeSource,.pageOrigin,#mergeRestore,#mergeWait{display:flex;align-items:center}
+.rangeLabel{justify-content:space-between;margin:10px 0 4px}
+#mergeAll{font-size:13px;color:var(--green);margin-right:-6px}
+#mergeRange{border:1px solid #dfe7e2;border-radius:10px;display:block;width:100%;font-size:15px;line-height:1.75;padding:7px 12px;outline:none}
+#mergeRange:focus{border-color:var(--green);box-shadow:0 0 0 3px #00856516}
+#mergeRange[aria-invalid=true]{border-color:#b03b24}
+#rangeInfo{margin:7px 0 0;text-wrap:pretty}
+#mergeSettings .photoTotals{margin:17px 0 11px;gap:4px}
+#previewMerge{color:var(--green);gap:5px;margin-right:-5px}
+#mergeTotal{color:var(--text);font-weight:600;font-size:14px}
+#downloadMerge,#splitPages,#mergeToCompress{width:100%}
+#downloadMerge:disabled{opacity:1;color:#81948c;background:#e7ede9;box-shadow:none;border-color:transparent}
+#splitPages,#mergeToCompress{color:var(--green);min-height:40px;margin-top:8px}
+#splitPages{border:1px solid var(--line);margin-top:11px}
+#mergeToCompress{margin-bottom:-6px}
+#mergeResult{margin-top:14px;overflow-wrap:anywhere;color:var(--green)}
+#mergeList{min-width:0}
+#mergeList .listTop{padding-bottom:8px}
+#addMerge,#undoMerge,#jumpMerge,#mergeRestore button{color:var(--green);gap:6px}
+#mergeSources{padding-inline:22px}
+.mergeSource{border-bottom:1px solid #e6ede8;min-width:0;gap:5px;cursor:grab;padding:10px 0;position:relative}
+.handle{color:#8ba198;width:16px}
+.sourceKey{font-size:12px;line-height:1.4;padding:3px 6px;font-weight:680;min-width:24px;text-align:center;color:var(--tintInk);background:var(--tintBg);border-radius:7px;font-variant-numeric:tabular-nums}
+.mergeSource .sourceKey{margin:0 6px 0 1px}
+.mergeSource .plain .icon{width:18px;height:18px}
+.fileBefore svg,.fileAfter svg{transform:rotate(90deg)}
+.fileRemove:hover:not(:disabled),.pageDrop:hover:not(:disabled),#clearMerge:hover:not(:disabled){color:#ad3625;background:#fff0ec}
+.srcLabel{flex:1;min-width:0}
+.srcLabel b{display:block;font-weight:610;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srcLabel small{margin-top:1px}
+.pageTop{padding:15px 22px 4px;gap:10px}
+.pageTop h2{margin-right:auto}.pageTop #totalPages{font-size:16px;color:var(--gray);font-weight:500}
+#jumpMerge{display:none}
+.pageHint{padding:0 22px 16px;font-size:13px;color:var(--gray);text-wrap:pretty}
+#mergeGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(144px,100%),1fr));gap:12px;padding:0 22px 22px}
+.pageCard{border-radius:13px;padding:7px;border:1px solid var(--line);cursor:grab;min-width:0;position:relative;background:white}
+.pageCard:not(.omitted){border-color:#c5dcd1}
+.pageCard.omitted{border-style:dashed}
+.pageCard.omitted canvas,.pageCard.omitted .pageOrigin{opacity:.42}
+.pageCard.dragging,.mergeSource.dragging{opacity:.45}
+.pageCard.target,.mergeSource.target{background:#e2f6ec;outline:2px solid #189371;border-radius:12px}
+.openPage{height:166px;width:100%;overflow:hidden;position:relative;background:#edf2ef;cursor:zoom-in;display:flex;align-items:center;justify-content:center;container-type:size}
+.openPage canvas{margin:0;box-shadow:none;object-fit:contain;display:block;flex:none;width:calc(100% - 12px);height:calc(100% - 12px);pointer-events:none}
+.openPage canvas.sideways{width:calc(100cqh - 12px);height:calc(100cqw - 12px)}
+.openPage b,.pageCheck{position:absolute;background:white;box-shadow:0 1px 5px #13221d29;border-radius:7px;display:grid;place-items:center;min-width:25px;height:25px}
+.openPage b{left:6px;top:6px;background:#1a493f;color:#fff;padding-inline:5px;font-size:13px;font-weight:600}
+.pageCheck{right:13px;top:13px;cursor:pointer}
+.pageCheck input{accent-color:var(--green);width:18px;height:18px;cursor:pointer;margin:0}
+.openHint{position:absolute;inset:auto 0;font-size:13px;color:var(--gray);text-align:center}
+.pageOrigin{padding:7px 1px 4px;gap:6px;font-size:12px;color:#42594f}
+.pageOrigin .sourceKey{font-size:11px;min-width:20px;border-radius:6px;padding:2px 4px}
+.fromPage{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mergeRestore{margin:0 14px 14px;padding:6px 10px 6px 14px;justify-content:space-between;border-radius:12px;color:var(--green);background:var(--tint);font-size:14px}
+#mergeErrors{font-size:14px;margin:0 14px 14px;color:var(--warn);padding:10px 12px;background:#fff6e8;border-radius:10px;overflow-wrap:anywhere}
+#mergeWait{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:25;max-width:95vw;width:max-content;background:#15392f;color:white;gap:20px;box-shadow:0 5px 16px #13272125;border-radius:14px;padding:8px 12px 8px 18px;font-size:14px}
+#mergeWait button{color:white;white-space:nowrap;background:#ffffff1a}
+#mergeWait button:hover{background:#ffffff30}
+@media(min-width:861px) and (max-height:820px){
+ #mergeSettings>label{margin-top:14px}.rangeLabel{margin-top:8px}#mergeSettings .photoTotals{margin-top:12px;padding-top:8px}
+}
+@media(max-width:1180px){
+ .privacy span{display:none}.privacy .short{display:inline}
+ #modes{margin-left:6px}
+}
+@media(max-width:1060px){
+ #mergeSources{padding-inline:14px}#mergeGrid{padding-inline:14px;gap:10px}
+ .pageTop,.pageHint{padding-inline:15px}
+}
+@media(max-width:940px){
+ .bar{flex-wrap:wrap;height:auto;row-gap:7px;padding-block:9px 10px}
+ #modes{order:10;width:100%;margin:0;padding:3px}
+ #modes button{flex:1;min-height:36px;font-size:14px;padding-inline:4px}
+ #modes .icon{width:17px;height:17px}
+}
+@media(max-width:860px){
+ #jumpMerge{display:flex}
+ #mergeSettings{scroll-margin:12px}
+}
+@media(max-width:640px){
+ #modes .pdfWord{display:none}
+ .pageTop{padding:12px 12px 5px;gap:2px;flex-wrap:wrap}
+ .pageTop h2{font-size:17px}
+ .pageHint{padding:0 12px 12px;font-size:12px}
+ #mergeSources{padding-inline:10px}
+ .mergeSource{gap:0;padding-block:9px}
+ .mergeSource .handle{display:none}
+ .srcLabel b{font-size:13px}.srcLabel small{font-size:12px}
+ .mergeSource .plain{padding:9px 6px}
+ .pageTop .plain{padding:5px 4px;font-size:12px}
+ .pageTop .plain svg{width:15px;height:15px}
+ #mergeGrid{padding:0 10px 12px;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(142px,100%),1fr))}
+ #mergeName,#mergeRange{font-size:16px}
+ .openPage{height:160px}
+ .pageCard{padding:6px}
+ #mergeDrop .art{width:190px}
+ #mergeDrop p{max-width:260px}
+}
+@media(max-width:554px){
+ #modes svg{display:none}
+ #modes button{font-size:13px;gap:4px}
+ #modes #modeMerge{flex:1.11}
+}
+@media(max-width:470px){
+ #modes [id$=Badge]{display:none}
+ #mergeGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:359px){
+ #modes button{font-size:12px;padding-inline:1px}
+ .pageTop #totalPages{display:none}
+ .openPage{height:139px}
+ .mergeSource .plain{padding-inline:5px}
+}
+
+#docSummary,.docTip{font-size:14px;line-height:1.5;color:var(--gray)}
+#docSummary{margin:14px 0 22px}
+#docsSave,#docsJoin,#docsShrink{width:100%}
+#docsSave:disabled{opacity:1;color:#81948c;background:#e7ede9;box-shadow:none;border-color:transparent}
+#docsJoin,#docsShrink{margin-top:10px;color:var(--green);min-height:42px}
+#docsJoin{border:1px solid var(--line)}
+#moreDocs{color:var(--green);gap:4px}
+.docTip{background:#f1f8f4;border-radius:13px;margin-top:18px;padding:14px}
+.docTip b{color:var(--green);display:block;margin-bottom:4px}
+#docRows{padding:0 20px}
+#docRows .mini span{font-size:10px}
+#docRows .word{border-color:#b6d2fb;background:#edf5ff}#docRows .word span{background:#3275ca}
+#docRows .slide{border-color:#fad7b8;background:#fff2e9}#docRows .slide span{background:#c95f20}
+#docRows .txt{border-color:#b7ded1;background:#e9fff7}#docRows .txt span{background:#24826f}
+#docRows .details{overflow-wrap:anywhere}
+#docsDrop{min-height:400px}
+#docsDrop .art{width:min(310px,95%)}
+#docsBoard{align-self:start;min-height:460px}
+.installAction{font-weight:600;white-space:nowrap;gap:6px;color:var(--green);background:var(--mint);padding:9px 13px;font-size:14px}
+#cacheState{color:var(--green);font-weight:600}
+#modes{margin-left:6px}
+#modes button{padding-inline:10px;gap:6px}
+.tools{gap:15px}
+.privacy span{display:none}.privacy .short{display:inline}
+#help span,#help:before{display:none}
+@media(min-width:941px) and (max-width:1170px){.bar{gap:7px}.tools{gap:6px}#modes .pdfWord,.privacy,.installAction span{display:none}#modes button{padding-inline:7px;font-size:13px}.installAction{padding-inline:9px}#modes .icon{width:16px}}
+@media(max-width:940px){#modes{margin:0}.bar{height:auto}.privacy span{display:none}.privacy .short{display:inline}#modes .pdfWord{display:none}#modes button{padding-inline:4px;font-size:13px}#docsBoard{min-height:0}#docsDrop{min-height:0}#docsDrop .art{width:215px}}
+@media(max-width:700px){#modes svg{display:none}#modes [id$=Badge]{display:none}}
+@media(max-width:620px){#docRows{padding-inline:12px}#docsDrop .art{width:169px}.privacy{display:none}.installAction{font-size:13px;padding:8px 11px}.tools{gap:8px}}
+@media(max-width:530px){#modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}#modes button{min-height:34px;font-size:13px}#modes svg{display:block;width:16px;height:16px}.bar{padding-block:6px 8px;row-gap:5px}main{padding-top:17px}.lead{font-size:14px;margin-bottom:16px}h1{font-size:31px}}
+</style>
+</head><body>
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.78 2.78 0 0 1 5.45.65c0 2.3-2.75 2.3-2.75 4M12 17v.1"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="i-compress" viewBox="0 0 24 24"><path d="m3.5 3.5 6 6m0-5.5v5.5H4m16.5 11-6-6m0 5.5v-5.5H20M20.5 3.5l-6 6m0-5.5v5.5H20M3.5 20.5l6-6m0 5.5v-5.5H4"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.4-7 10-7 10 7 10 7-3.4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="m15 5 4 4m-2-6 4 4L8 20l-5 1 1-5z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 9V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9h18"/></symbol>
+</defs></svg>
+<header><div class="wrap bar">
+ <button id="back" class="plain" hidden><svg class="icon"><use href="#i-left"/></svg>Назад</button>
+ <div class="brand">
+  <img class="brandMark" width="40" height="40" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgMjU2IDI1NiIgZmlsbD0ibm9uZSI+CiA8ZGVmcz4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImZyYW1lIiB4MT0iNTIiIHkxPSI4IiB4Mj0iMjA0IiB5Mj0iMjQ3IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgIDxzdG9wIHN0b3AtY29sb3I9IiM1NGQ2YWMiLz48c3RvcCBvZmZzZXQ9Ii40NCIgc3RvcC1jb2xvcj0iIzA1ODY2ZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwM2EzOSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJqYWRlIiB4MT0iNDMiIHkxPSIxMyIgeDI9IjE5NiIgeTI9IjIzOSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICA8c3RvcCBzdG9wLWNvbG9yPSIjMTFiYThiIi8+PHN0b3Agb2Zmc2V0PSIuNDgiIHN0b3AtY29sb3I9IiMwMDgxNmEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDRkNDkiLz4KICA8L2xpbmVhckdyYWRpZW50PgogIDxyYWRpYWxHcmFkaWVudCBpZD0ic2hpbmUiIGN4PSIwIiBjeT0iMCIgcj0iMSIgZ3JhZGllbnRUcmFuc2Zvcm09InRyYW5zbGF0ZSg0MCAxNCkgcm90YXRlKDMzKSBzY2FsZSgxODQgMTIzKSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICA8c3RvcCBzdG9wLWNvbG9yPSIjN2ZmZmQxIiBzdG9wLW9wYWNpdHk9Ii4zOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzdmZmZkMSIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgPC9yYWRpYWxHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImJhY2siIHgyPSIuMDEiIHkyPSIxIj4KICAgPHN0b3Agc3RvcC1jb2xvcj0iI2MxZmZkYiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzVjZGJhZCIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJzaGVldCIgeDE9Ii4yIiB5MT0iLjEiIHgyPSIuNiIgeTI9IjEiPgogICA8c3RvcCBzdG9wLWNvbG9yPSIjZmZmIi8+PHN0b3Agb2Zmc2V0PSIuNTIiIHN0b3AtY29sb3I9IiNmOGZmZmQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkNWVmZWIiLz4KICA8L2xpbmVhckdyYWRpZW50PgogIDxsaW5lYXJHcmFkaWVudCBpZD0iZWFyIiB4MT0iLjAxIiB5MT0iMSIgeDI9Ii42IiB5Mj0iLjI1Ij4KICAgPHN0b3Agc3RvcC1jb2xvcj0iIzg0ZGZjMyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2QyZmZmMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJyaWJib24iIHgxPSIxMDIiIHkxPSIxMzUiIHgyPSIxMjYiIHkyPSIyMDQiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmNzk2MCIvPjxzdG9wIG9mZnNldD0iLjQ4IiBzdG9wLWNvbG9yPSIjZmE1MTNlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTkzMzMwIi8+CiAgPC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9InJpbSIgeDI9IjAiIHkyPSIxIj4KICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmYjE5NiIvPjxzdG9wIG9mZnNldD0iLjQ1IiBzdG9wLWNvbG9yPSIjZjI1MDNlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjgyODI5Ii8+CiAgPC9saW5lYXJHcmFkaWVudD4KICA8ZmlsdGVyIGlkPSJsb25nIiB4PSItNjAlIiB5PSItNTAlIiB3aWR0aD0iMjIwJSIgaGVpZ2h0PSIyMzAlIiBjb2xvci1pbnRlcnBvbGF0aW9uLWZpbHRlcnM9InNSR0IiPgogICA8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSI2Ii8+CiAgPC9maWx0ZXI+CiAgPGZpbHRlciBpZD0ic2hvcnQiIHg9Ii02NSUiIHk9Ii01NSUiIHdpZHRoPSIyMzAlIiBoZWlnaHQ9IjIzNSUiIGNvbG9yLWludGVycG9sYXRpb24tZmlsdGVycz0ic1JHQiI+CiAgIDxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjIuNiIvPgogIDwvZmlsdGVyPgogIDxwYXRoIGlkPSJ0aWxlIiBkPSJNNzUgOEgxODFDMjI3IDggMjQ4IDI5IDI0OCA3NVYxODFDMjQ4IDIyNyAyMjcgMjQ4IDE4MSAyNDhINzVDMjkgMjQ4IDggMjI3IDggMTgxVjc1QzggMjkgMjkgOCA3NSA4WiIvPgogIDxwYXRoIGlkPSJwYXBlciIgZD0iTTY3IDU0UTY3IDM4IDgzIDM4SDE0OFExNTUgMzggMTYwIDQzTDE5NSA3OFEyMDAgODMgMjAwIDkwVjE5OVEyMDAgMjE1IDE4NCAyMTVIODNRNjcgMjE1IDY3IDE5OVoiLz4KIDwvZGVmcz4KIDx1c2UgaHJlZj0iI3RpbGUiIGZpbGw9IiMwNzI4MjAiIG9wYWNpdHk9Ii4yMyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAzKSIgZmlsdGVyPSJ1cmwoI3Nob3J0KSIvPgogPHVzZSBocmVmPSIjdGlsZSIgZmlsbD0idXJsKCNmcmFtZSkiLz4KIDx1c2UgaHJlZj0iI3RpbGUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuNyAxLjgpIHNjYWxlKC45ODcgLjk3NSkiIGZpbGw9InVybCgjamFkZSkiLz4KIDx1c2UgaHJlZj0iI3RpbGUiIGZpbGw9InVybCgjc2hpbmUpIi8+CiA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMTIgMTEzIDEzNikiPgogIDxyZWN0IHg9IjQ1IiB5PSI1OCIgd2lkdGg9IjEzMCIgaGVpZ2h0PSIxNjUiIHJ4PSIxNiIgZmlsbD0iIzAwMmMyOCIgb3BhY2l0eT0iLjQzIiBmaWx0ZXI9InVybCgjbG9uZykiLz4KICA8cmVjdCB4PSI0NSIgeT0iNTIiIHdpZHRoPSIxMzAiIGhlaWdodD0iMTY1IiByeD0iMTYiIGZpbGw9InVybCgjYmFjaykiIHN0cm9rZT0iI2Q0ZmZlNSIgc3Ryb2tlLXdpZHRoPSIxLjMiLz4KIDwvZz4KIDx1c2UgaHJlZj0iI3BhcGVyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxIDYpIiBmaWxsPSIjMDAzYTM5IiBvcGFjaXR5PSIuNCIgZmlsdGVyPSJ1cmwoI2xvbmcpIi8+CiA8dXNlIGhyZWY9IiNwYXBlciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAzKSIgZmlsbD0iIzk5Y2ZjMiIvPgogPHVzZSBocmVmPSIjcGFwZXIiIGZpbGw9InVybCgjc2hlZXQpIiBzdHJva2U9IiNmNmZmZmUiIHN0cm9rZS13aWR0aD0iMS40Ii8+CiA8cGF0aCBkPSJNMTU0IDQ1TDE5OCA4OUgxNjdRMTU0IDg5IDE1NCA3NloiIGZpbGw9IiM0MDc4NmUiIG9wYWNpdHk9Ii4zIiBmaWx0ZXI9InVybCgjc2hvcnQpIi8+CiA8cGF0aCBkPSJNMTUxIDM4LjVRMTU1IDM4LjUgMTYwIDQzTDE5NSA3OFExOTkgODIgMTk5LjYgODZIMTY2UTE1MSA4NiAxNTEgNzFaIiBmaWxsPSJ1cmwoI2VhcikiLz4KIDxwYXRoIGQ9Ik05MSA4MkgxMjZNOTEgMTA4SDE2NyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2U9IiMxYjljODIiLz4KIDxyZWN0IHg9IjgyIiB5PSIxNDAiIHdpZHRoPSIxNDciIGhlaWdodD0iNjgiIHJ4PSIxNSIgZmlsbD0iIzA4MmMyYSIgb3BhY2l0eT0iLjMiIGZpbHRlcj0idXJsKCNsb25nKSIvPgogPHJlY3QgeD0iODIiIHk9IjEzMyIgd2lkdGg9IjE0NyIgaGVpZ2h0PSI2OSIgcng9IjE1IiBmaWxsPSJ1cmwoI3JpbSkiLz4KIDxyZWN0IHg9IjgzIiB5PSIxMzQuNSIgd2lkdGg9IjE0NSIgaGVpZ2h0PSI2NC41IiByeD0iMTQiIGZpbGw9InVybCgjcmliYm9uKSIvPgogPGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIj4KICA8cGF0aCBkPSJNMTAxIDE0OUgxMTYuNUMxMjYgMTQ5IDEzMSAxNTMuNSAxMzEgMTYxLjVDMTMxIDE2OS41IDEyNS44IDE3NCAxMTYuNSAxNzRIMTExVjE4NUgxMDFaTTExMSAxNTdWMTY2SDExNkMxMTkuNiAxNjYgMTIxLjIgMTY0LjUgMTIxLjIgMTYxLjVTMTE5LjYgMTU3IDExNiAxNTdaIi8+CiAgPHBhdGggZD0iTTEzNyAxNDlIMTUyQzE2NC41IDE0OSAxNzEgMTU1LjcgMTcxIDE2N0MxNzEgMTc4LjIgMTY0LjUgMTg1IDE1MiAxODVIMTM3Wk0xNDcgMTU3LjVWMTc2LjVIMTUxLjdDMTU3LjUgMTc2LjUgMTYwLjcgMTczLjYgMTYwLjcgMTY3QzE2MC43IDE2MC41IDE1Ny41IDE1Ny41IDE1MS43IDE1Ny41WiIvPgogIDxwYXRoIGQ9Ik0xNzggMTQ5SDIwNlYxNTcuNkgxODhWMTYzLjlIMjAzVjE3MkgxODhWMTg1SDE3OFoiLz4KIDwvZz4KPC9zdmc+Cg==">Лист
+ </div>
+ <nav id="modes" aria-label="Инструменты PDF">
+ <button id="modePdf" aria-controls="pdfMode" aria-pressed="true"><svg class="icon"><use href="#i-compress"/></svg>Сжать PDF<span id="pdfBadge" hidden></span></button>
+ <button id="modePics" aria-controls="photoMode" aria-pressed="false"><svg class="icon"><use href="#i-image"/></svg>Фото в PDF<span id="photoBadge" hidden></span></button>
+ <button id="modeDocs" aria-controls="docMode" aria-pressed="false"><svg class="icon"><use href="#i-doc"/></svg>Файл в PDF<span id="docsBadge" hidden></span></button>
+ <button id="modeMerge" aria-controls="mergeMode" aria-pressed="false"><svg class="icon"><use href="#i-merge"/></svg><span class="mergeTabText">Объединить<span class="pdfWord"> PDF</span></span><span id="mergeBadge" hidden></span></button>
+</nav>
+
+ <div class="tools">
+  <span class="privacy"><svg class="icon"><use href="#i-lock"/></svg><span>Файлы остаются на устройстве</span><span class="short">Локально</span></span>
+  <button id="help" class="plain" aria-label="Как пользоваться" title="Как пользоваться"><svg class="icon"><use href="#i-help"/></svg><span>Помощь</span></button>
+ </div>
+</div></header>
+<main class="wrap" id="pdfMode">
+ <h1>Сжать PDF</h1>
+ <p class="lead">Уменьши размер файлов и переименуй каждый перед скачиванием.</p>
+ <div class="space">
+  <section class="workspace" id="workspace" aria-label="Выбор PDF">
+   <input type="file" id="files" multiple accept="application/pdf,.pdf" hidden>
+   <div class="dropArea" id="drop">
+    <div class="art">
+     <svg viewBox="0 0 332 196" role="presentation" fill="none" aria-hidden="true">
+      <defs>
+       <linearGradient id="pap" x2=".35" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fafdfc"/></linearGradient>
+       <linearGradient id="mint" x1="0" x2="1" y2="1"><stop stop-color="#a8e4cb"/><stop offset="1" stop-color="#66be9c"/></linearGradient>
+       <linearGradient id="lab" x1="0" x2="1" y2=".6"><stop stop-color="#ff775d"/><stop offset="1" stop-color="#ee513f"/></linearGradient>
+       <filter id="sh" x="-80%" y="-70%" width="260%" height="260%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#225d49" flood-opacity=".15"/></filter>
+       <filter id="tiny" x="-80%" y="-70%" width="260%" height="260%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#263d37" flood-opacity=".15"/></filter>
+      </defs>
+      <ellipse cx="166" cy="172" rx="99" ry="8" fill="#1e6e55" opacity=".055"/>
+      <path d="M41 121c7 29 39 44 66 35M241 44c19-20 49-9 54 28" stroke="#71b59c" stroke-dasharray="3 6" stroke-linecap="round" stroke-width="1.6"/>
+      <circle cx="62" cy="66" r="4" fill="#8ad2b1"/><circle cx="253" cy="144" r="4.3" fill="#f3b453"/>
+      <path d="M82 32v14m-7-7h14m197 84v12m-6-6h12" stroke="#75b9a2" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M225 13q0 10 10 10-10 0-10 10 0-10-10-10 10 0 10-10" fill="#f5b446"/>
+      <g filter="url(#sh)">
+       <rect x="105" y="37" width="98" height="130" rx="10" transform="rotate(-13 154 102)" fill="url(#mint)" stroke="#5eb395"/>
+       <rect x="135" y="36" width="98" height="130" rx="10" transform="rotate(13 184 101)" fill="#d2efe3" stroke="#83c2ad"/>
+       <path d="M114 31q0-10 10-10h62l31 31v97q0 11-11 11h-81q-11 0-11-11z" fill="url(#pap)" stroke="#b5cec6"/>
+      </g>
+      <path d="M186 21v21q0 10 10 10h21z" fill="#e1f1eb" filter="url(#tiny)"/>
+      <g stroke="#c6dfd6" stroke-width="5.6" stroke-linecap="round"><path d="M135 111h60m-60 12h60m-60 12h38"/></g>
+      <g filter="url(#tiny)"><rect x="125" y="60" width="81" height="36" rx="7" fill="url(#lab)"/><text x="165.5" y="86" text-anchor="middle" fill="#fff" style="font:800 22px Arial;letter-spacing:1.6px">PDF</text></g>
+      <g fill="#008568" stroke="#008568" stroke-linejoin="round" stroke-width="3">
+       <path d="M37 92h25V81l18 16-18 16v-11H37zM295 92h-25V81l-18 16 18 16v-11h25z"/>
+      </g>
+     </svg>
+    </div>
+    <h2>Перетащи PDF сюда</h2>
+    <p>Можно сразу несколько файлов</p>
+    <button id="pick" class="primary"><svg class="icon"><use href="#i-plus"/></svg>Выбрать PDF</button>
+   </div>
+   <div id="queue" hidden>
+    <div class="listTop"><h2 id="count"></h2><button class="plain" id="add"><svg class="icon"><use href="#i-plus"/></svg>Добавить</button><button class="plain" id="clear">Очистить</button></div>
+    <div id="rows"></div>
+    <div class="recap" id="recap">
+     <div><div id="totals"></div><small id="batch"></small></div>
+     <button id="downloadAll" class="primary"><svg class="icon"><use href="#i-down"/></svg><span>Скачать ZIP</span></button>
+    </div>
+   </div>
+   <div class="dropNotice" id="dropNotice" hidden>Отпусти, чтобы добавить PDF</div>
+  </section>
+  <section class="settings" id="settings">
+   <fieldset id="tuning">
+    <legend>Степень сжатия</legend>
+    <div class="choices">
+     <label><input type="radio" name="level" value="soft"><span class="meter"><i></i><i></i><i></i></span><span><b>Бережно</b><small>Для мелкого текста и схем</small></span><span class="dot"></span></label>
+     <label><input type="radio" name="level" value="normal" checked><span class="meter"><i></i><i></i><i></i></span><span><b>Баланс</b><small>Для конспектов и сканов</small></span><span class="dot"></span></label>
+     <label><input type="radio" name="level" value="small"><span class="meter"><i></i><i></i><i></i></span><span><b>Сильнее</b><small>Если важнее размер файла</small></span><span class="dot"></span></label>
+    </div>
+    <div class="limitTop"><label for="limit">Лимит на файл</label><div class="number"><input inputmode="decimal" id="limit" type="text" placeholder="Свой" title="Свой лимит в МБ" maxlength="8" autocomplete="off"><span>МБ</span></div></div>
+    <div id="presets"><button data-mb="1">1 МБ</button><button data-mb="2">2 МБ</button><button data-mb="5">5 МБ</button><button data-mb="10">10 МБ</button><button data-mb="" aria-pressed="true">Нет</button></div>
+   </fieldset>
+   <small id="limitMessage" hidden></small>
+   <button id="start" class="primary" disabled><svg class="icon"><use href="#i-compress"/></svg><span>Сжать PDF</span></button>
+   <div id="run" hidden><div class="runTop"><b id="progressText"></b><button class="plain" id="cancel">Остановить</button></div><progress id="progress" max="1" value="0"></progress></div>
+   <div id="message" aria-live="polite" hidden></div>
+  </section>
+ </div>
+ <div class="foot"><svg class="icon"><use href="#i-copy"/></svg>Оригиналы останутся без изменений. Скачай копии до закрытия вкладки.</div>
+</main>
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+ <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.7"/><path d="m3.3 17.8 5-4.9 3.2 3.3 5.2-6 4.3 4.6M11.5 16.2l2.4 2.4"/></symbol>
+ <symbol id="i-turn" viewBox="0 0 24 24"><path d="M20 5v6h-6M20 11a8 8 0 1 0-1.6 6.1"/></symbol>
+ <symbol id="i-return" viewBox="0 0 24 24"><path d="M4 10h10a6 6 0 0 1 6 6v2M10 4l-6 6 6 6"/></symbol>
+ <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M6 7l1 13h10l1-13M9 7V4h6v3m-5 4v5m4-5v5"/></symbol>
+ <symbol id="i-moveleft" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+ <symbol id="i-moveright" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+</defs></svg>
+<main id="photoMode" class="wrap" hidden>
+ <h1>Фото в PDF</h1>
+ <p class="lead">Собери снимки в один PDF. Каждое фото станет отдельной страницей.</p>
+ <div class="space">
+  <section class="workspace" id="photoBoard" aria-label="Страницы документа">
+   <input type="file" id="pictures" accept="image/*,.jpg,.jpeg,.png,.webp,.avif" multiple hidden>
+   <div class="dropArea" id="photoDrop">
+    <div class="art">
+     <svg viewBox="0 0 332 196" role="presentation" fill="none" aria-hidden="true">
+      <defs>
+       <linearGradient id="sky" x2="0.35" y2="1"><stop stop-color="#b6e4ec"/><stop offset="1" stop-color="#f8f5d6"/></linearGradient>
+       <linearGradient id="hill" x1="0" x2="1" y2="0.4"><stop stop-color="#2eae87"/><stop offset="1" stop-color="#05705c"/></linearGradient>
+       <filter id="photoShadow" x="-80%" y="-70%" width="260%" height="260%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#174b3a" flood-opacity=".17"/></filter>
+       <clipPath id="windowPhoto"><rect x="93" y="43" width="107" height="80" rx="5"/></clipPath>
+      </defs>
+      <ellipse cx="169" cy="174" rx="100" ry="7" fill="#1e6e55" opacity=".06"/>
+      <path d="M37 99q2 35 40 48M253 37q35 13 34 47" stroke="#71b59c" stroke-dasharray="3 6" stroke-linecap="round" stroke-width="1.6"/>
+      <circle cx="48" cy="71" r="4" fill="#8ad2b1"/><circle cx="271" cy="137" r="4" fill="#eda453"/>
+      <path d="M77 26v14m-7-7h14m222 66v12m-6-6h12" stroke="#75b9a2" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M228 5q0 11 11 11-11 0-11 11 0-11-11-11 11 0 11-11" fill="#f3b348"/>
+      <g transform="rotate(10 199 97)" filter="url(#photoShadow)">
+       <path d="M146 36q0-9 10-9h68l25 25v99q0 10-10 10h-83q-10 0-10-10z" fill="#fff" stroke="#b5cec6"/>
+       <path d="M224 27v17q0 8 8 8h17z" fill="#bae6d5"/>
+       <path d="M165 79h65m-65 13h65m-65 13h45" stroke="#c6dfd6" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <g transform="rotate(-10 146 99)" filter="url(#photoShadow)">
+       <rect x="83" y="33" width="127" height="120" rx="9" stroke="#b5cec6" fill="white"/>
+       <g clip-path="url(#windowPhoto)">
+        <rect x="93" y="43" width="107" height="80" fill="url(#sky)"/>
+        <circle cx="173" cy="65" r="13" fill="#ffb448"/>
+        <path d="M89 87q21-24 47-3t69 14v32H89z" fill="#70c3a9"/>
+        <path d="M88 107q41 9 73-10t50-13v47H88z" fill="url(#hill)"/>
+        <path d="M95 80h20q-1-4-5-4-4-9-10-1-4 0-5 5M138 60h14q-1-3-4-3-3-6-7 0-3 0-3 3" fill="#fff" opacity=".85"/>
+       </g>
+       <rect x="126" y="135" width="40" height="4" rx="2" fill="#daece6"/>
+      </g>
+      <g filter="url(#photoShadow)"><rect x="184" y="109" width="74" height="34" rx="7" fill="#f35e49"/><text x="221" y="133" text-anchor="middle" fill="#fff" style="font:800 21px Arial;letter-spacing:1.6px">PDF</text></g>
+     </svg>
+    </div>
+    <h2>Перетащи фото сюда</h2>
+    <p>JPEG, PNG, WebP и другие изображения</p>
+    <button id="pickPics" class="primary"><svg class="icon"><use href="#i-plus"/></svg>Выбрать фото</button>
+   </div>
+   <section id="photoList" hidden>
+    <div class="listTop"><h2 id="pageCount"></h2><button class="plain" id="addPics"><svg class="icon"><use href="#i-plus"/></svg>Добавить</button><button class="plain" id="clearPics">Очистить</button></div>
+    <div class="arrange"><span>Измени порядок стрелками или перетащи фото.</span><button id="jumpPhotos" class="plain">К сборке ↓</button></div>
+    <div id="photoGrid"></div>
+   </section>
+   <div id="undoBar" hidden><span id="removedText"></span><button id="undoPhoto" class="plain"><svg class="icon"><use href="#i-return"/></svg>Вернуть</button></div>
+   <div id="processing" role="status" hidden><span id="photoWork"></span><button id="stopPhotos" class="plain">Остановить</button></div>
+   <div class="dropNotice" id="photoNotice" hidden>Отпусти, чтобы добавить файлы</div>
+  </section>
+  <section class="settings" id="photoSettings" aria-labelledby="photoTitle">
+   <h2 id="photoTitle">Документ</h2>
+   <label for="pictureName">Имя файла</label>
+   <div class="field"><input id="pictureName" type="text" value="Документ" maxlength="105" spellcheck="false" class="name" autocomplete="off"><span>.pdf</span><button id="editPictureName" class="plain" title="Переименовать" aria-label="Переименовать"><svg class="icon"><use href="#i-edit"/></svg></button></div>
+   <fieldset><legend>Формат страниц</legend>
+    <div class="switcher">
+     <label><input type="radio" name="sheetFormat" value="a4" checked>А4</label>
+     <label><input type="radio" name="sheetFormat" value="image">По фото</label>
+    </div>
+    <small id="orientationHint">Ориентация подбирается для каждого фото.</small>
+   </fieldset>
+   <fieldset><legend>Поля</legend>
+    <div class="switcher">
+     <label><input type="radio" name="margin" value="0">Нет</label>
+     <label><input type="radio" name="margin" value="12" checked>Узкие</label>
+     <label><input type="radio" name="margin" value="32">Широкие</label>
+    </div>
+   </fieldset>
+   <div class="photoTotals"><span id="pictureSize">Добавь фото для сборки</span><button id="previewPhotos" class="plain" disabled><svg class="icon"><use href="#i-eye"/></svg>Просмотр</button></div>
+   <button id="downloadPhotos" class="primary" disabled><svg class="icon"><use href="#i-down"/></svg>Скачать PDF</button>
+   <button class="plain" id="toCompressor" disabled><svg class="icon"><use href="#i-compress"/></svg>Перейти к сжатию</button>
+   <button class="plain" id="photosToMerge" disabled><svg class="icon"><use href="#i-merge"/></svg>Добавить к объединению</button>
+   <small id="photoMessage" role="status" hidden></small>
+  </section>
+ </div>
+ <div class="foot"><svg class="icon"><use href="#i-copy"/></svg>Снимки сохраняются при переключении вкладок. Скачай PDF до закрытия окна.</div>
+</main>
+<template id="photoTemplate">
+ <div class="photoCard" draggable="true">
+  <button class="picZoom" title="Посмотреть страницу"><canvas aria-hidden="true"></canvas><b></b><svg class="icon"><use href="#i-eye"/></svg></button>
+  <div class="picName"></div>
+  <div class="picActions">
+   <button class="plain moveBefore" title="На страницу раньше"><svg class="icon"><use href="#i-moveleft"/></svg></button>
+   <button class="plain moveAfter" title="На страницу позже"><svg class="icon"><use href="#i-moveright"/></svg></button>
+   <button class="plain turnRight" title="Повернуть вправо"><svg class="icon"><use href="#i-turn"/></svg></button>
+   <button class="plain deletePic" title="Убрать страницу"><svg class="icon"><use href="#i-trash"/></svg></button>
+  </div>
+ </div>
+</template>
+
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+ <symbol id="i-merge" viewBox="0 0 24 24"><path d="M5 3v3c0 6 7 4 7 10v5M19 3v3c0 6-7 4-7 10M8 17l4 4 4-4"/></symbol>
+ <symbol id="i-split" viewBox="0 0 24 24"><path d="M12 21v-6c0-6-7-4-7-10m7 10c0-6 7-4 7-10M2 7l3-4 3 4m8 0 3-4 3 4"/></symbol>
+ <symbol id="i-grab" viewBox="0 0 24 24"><path d="M9 5h.1M15 5h.1M9 12h.1m5.9 0h.1M9 19h.1m5.9 0h.1" stroke-width="3.3"/></symbol>
+</defs></svg>
+<main id="mergeMode" class="wrap" hidden>
+ <h1>Объединить PDF</h1>
+ <p class="lead">Соедини файлы в один документ, поменяй страницы местами или сохрани только нужные.</p>
+ <div class="space">
+  <section id="mergeBoard" class="workspace" aria-label="Файлы и страницы">
+   <input type="file" id="mergeFiles" multiple accept="application/pdf,.pdf" hidden>
+   <div id="mergeDrop" class="dropArea">
+    <div class="art">
+     <svg viewBox="0 0 332 196" role="presentation" fill="none" aria-hidden="true">
+      <defs>
+       <filter id="joinShadow" x="-80%" y="-70%" width="260%" height="260%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#174b3a" flood-opacity=".14"/></filter>
+       <g id="looseSheet">
+        <path d="M0 10Q0 0 10 0H63L86 23V102Q86 112 76 112H10Q0 112 0 102Z" fill="#fff" stroke="#afccc1"/>
+        <path d="M63 0V15Q63 23 71 23H86Z" fill="#d2ece0"/>
+        <path d="M16 40H68M16 52H68M16 64H52" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+       </g>
+      </defs>
+      <ellipse cx="166" cy="170" rx="110" ry="8" fill="#1e6e55" opacity=".055"/>
+      <path d="M43 77Q35 104 54 131M285 125Q302 104 292 69" stroke="#71b59c" stroke-dasharray="3 6" stroke-linecap="round" stroke-width="1.7"/>
+      <path d="M42 43v14m-7-7h14m242 98v10m-5-5h10" stroke="#70bba2" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="266" cy="40" r="4" fill="#f3b348"/><circle cx="57" cy="154" r="3.5" fill="#74c5a5"/>
+      <path d="M200 6q0 11 11 11-11 0-11 11 0-11-11-11 11 0 11-11" fill="#f3b348"/>
+      <g filter="url(#joinShadow)">
+       <use href="#looseSheet" x="76" y="46" transform="rotate(-16 119 102)" color="#f0be80"/>
+       <use href="#looseSheet" x="171" y="46" transform="rotate(16 214 102)" color="#86d0bc"/>
+       <rect x="114" y="30" width="104" height="140" rx="11" fill="#006953" stroke="#005343"/>
+       <path d="M130 44v12q0 14 13 14h45q13 0 13-14V44M166 70v30m-10-10 10 10 10-10" stroke="#baf4dc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+       <rect x="130" y="114" width="72" height="34" rx="7" fill="#fff"/>
+       <text x="166" y="138" text-anchor="middle" fill="#006953" style="font:800 21px Arial;letter-spacing:1.6px">PDF</text>
+      </g>
+     </svg>
+    </div>
+    <h2>Перетащи PDF сюда</h2>
+    <p>Один файл для редактирования или несколько для объединения</p>
+    <button id="pickMerge" class="primary"><svg class="icon"><use href="#i-plus"/></svg>Выбрать PDF</button>
+   </div>
+   <section id="mergeList" hidden>
+    <div class="listTop"><h2 id="mergeCount">Файлы</h2><button class="plain" id="addMerge"><svg class="icon"><use href="#i-plus"/></svg>Добавить</button><button class="plain" id="clearMerge">Очистить</button></div>
+    <div id="mergeSources"></div>
+    <div class="pageTop">
+     <h2>Страницы <span id="totalPages"></span></h2>
+     <button id="undoMerge" class="plain" title="Отменить последнее изменение"><svg class="icon"><use href="#i-return"/></svg>Отменить</button>
+     <button id="jumpMerge" class="plain">К сборке ↓</button>
+    </div>
+    <div class="pageHint">Перетаскивай страницы или двигай их стрелками. Галочка включает страницу в PDF.</div>
+    <div id="mergeGrid"></div>
+   </section>
+   <div id="mergeRestore" hidden><span>Список очищен</span><button class="plain"><svg class="icon"><use href="#i-return"/></svg>Вернуть</button></div>
+   <div id="mergeErrors" role="status" hidden></div>
+   <div id="mergeNotice" class="dropNotice" hidden>Отпусти, чтобы добавить PDF</div>
+  </section>
+  <section id="mergeSettings" class="settings" aria-label="Сохранение PDF">
+   <h2>Итоговый документ</h2>
+   <label for="mergeName">Имя файла</label>
+   <div class="field"><input id="mergeName" type="text" value="Объединённый документ" maxlength="100" spellcheck="false" class="name" autocomplete="off"><span>.pdf</span><button id="editMergeName" class="plain" title="Переименовать" aria-label="Переименовать"><svg class="icon"><use href="#i-edit"/></svg></button></div>
+   <div class="rangeLabel"><label for="mergeRange">Страницы</label><button class="plain" id="mergeAll">Выбрать все</button></div>
+   <input id="mergeRange" type="text" placeholder="Все страницы" aria-describedby="rangeInfo" autocomplete="off" spellcheck="false">
+   <small id="rangeInfo">Например, 2–5, 8. Порядок при сохранении такой же, как у миниатюр.</small>
+   <div class="photoTotals"><span id="mergeTotal"></span><button id="previewMerge" class="plain" disabled><svg class="icon"><use href="#i-eye"/></svg>Просмотр</button></div>
+   <button id="downloadMerge" class="primary" disabled><svg class="icon"><use href="#i-down"/></svg>Скачать PDF</button>
+   <button class="plain" id="splitPages" disabled title="Каждая выбранная страница будет отдельным PDF"><svg class="icon"><use href="#i-split"/></svg>По странице в ZIP</button>
+   <button class="plain" id="mergeToCompress" disabled><svg class="icon"><use href="#i-compress"/></svg>Перейти к сжатию</button>
+   <small role="status" id="mergeResult" hidden></small>
+  </section>
+ </div>
+ <div id="mergeWait" role="status" hidden><span></span><button class="plain" id="cancelMerge">Отмена</button></div>
+ <div class="foot"><svg class="icon"><use href="#i-copy"/></svg>Страницы копируются без повторного сжатия. Исходные файлы остаются на устройстве.</div>
+</main>
+<template id="mergeSourceTemplate">
+ <div class="mergeSource" draggable="true">
+  <svg class="icon handle"><use href="#i-grab"/></svg>
+  <span class="sourceKey"></span><div class="srcLabel"><b></b><small></small></div>
+  <button class="plain fileBefore" title="Переместить файл выше"><svg class="icon"><use href="#i-moveleft"/></svg></button>
+  <button class="plain fileAfter" title="Переместить файл ниже"><svg class="icon"><use href="#i-moveright"/></svg></button>
+  <button class="plain fileRemove" title="Убрать весь файл"><svg class="icon"><use href="#i-close"/></svg></button>
+ </div>
+</template>
+<template id="mergeCardTemplate">
+ <div class="pageCard" draggable="true">
+  <button class="openPage" title="Посмотреть страницу"><canvas aria-hidden="true" width="1" height="1"></canvas><span class="openHint">…</span><b></b></button>
+  <label class="pageCheck"><input type="checkbox" checked></label>
+  <div class="pageOrigin"><span class="sourceKey"></span><span class="fromPage"></span></div>
+  <div class="picActions">
+   <button class="plain pageBefore" title="Передвинуть влево"><svg class="icon"><use href="#i-moveleft"/></svg></button>
+   <button class="plain pageAfter" title="Передвинуть вправо"><svg class="icon"><use href="#i-moveright"/></svg></button>
+   <button class="plain pageTurn" title="Повернуть вправо"><svg class="icon"><use href="#i-turn"/></svg></button>
+   <button class="plain pageDrop" title="Удалить страницу"><svg class="icon"><use href="#i-trash"/></svg></button>
+  </div>
+ </div>
+</template>
+
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
+ <symbol id="i-doc" viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10L13 3v7h7M8 14h8m-8 3h6"/></symbol>
+</defs></svg>
+<main id="docMode" class="wrap" hidden>
+ <h1>Файл в PDF</h1>
+ <p class="lead">Преврати документ Word, презентацию или текст в PDF с возможностью поиска.</p>
+ <div class="space">
+  <section class="workspace" id="docsBoard">
+   <input type="file" id="docFiles" accept=".docx,.pptx,.txt,.md,.markdown" multiple hidden>
+   <div id="docsDrop" class="dropArea">
+    <div class="art"><svg viewBox="0 0 332 196" role="presentation" aria-hidden="true" fill="none">
+     <defs>
+      <filter id="ds" x="-60%" y="-50%" width="220%" height="220%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#174b3a" flood-opacity=".15"/></filter>
+     </defs>
+     <path d="M59 49Q18 99 59 137M255 32q37 1 43 40" stroke="#77b69a" stroke-dasharray="3 6" stroke-linecap="round" stroke-width="1.7"/>
+     <path d="M264 139v14m-7-7h14M49 18v12m-6-6h12" stroke="#77bca3" stroke-width="2.6" stroke-linecap="round"/>
+     <circle cx="291" cy="111" r="4" fill="#f3b348"/><circle cx="45" cy="158" r="3.5" fill="#74c5a5"/>
+     <path d="M139 12q0 11 11 11-11 0-11 11 0-11-11-11 11 0 11-11" fill="#f3b348"/>
+     <g filter="url(#ds)">
+      <g transform="rotate(-8 94 93)">
+       <rect x="61" y="24" width="69" height="44" rx="9" fill="#3275ca"/>
+       <rect x="61" y="75" width="69" height="44" rx="9" fill="#de712c"/>
+       <rect x="61" y="126" width="69" height="44" rx="9" fill="#24826f"/>
+       <g fill="#fff" text-anchor="middle" style="font:700 17px Arial"><text x="95" y="52">DOCX</text><text x="95" y="103">PPTX</text><text x="95" y="154">TXT</text></g>
+      </g>
+      <path d="M179 46q0-12 12-12h57l30 30v83q0 12-12 12h-75q-12 0-12-12z" fill="#fff" stroke="#afccc1"/>
+      <path d="M248 34v20q0 10 10 10h20z" fill="#b9e8d8"/>
+      <path d="M198 77h58m-58 13h40" stroke="#c6dfd6" stroke-width="6" stroke-linecap="round"/>
+      <rect x="195" y="108" width="65" height="33" rx="7" fill="#f35e49"/>
+      <text x="228" y="131" text-anchor="middle" fill="#fff" style="font:800 20px Arial;letter-spacing:1.6px">PDF</text>
+     </g>
+     <path d="M143 97h22m-9-10 10 10-10 10" stroke="#008568" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg></div>
+    <h2>Перетащи файлы сюда</h2><p>DOCX, PPTX, TXT и Markdown</p>
+    <button id="pickDocs" class="primary"><svg class="icon"><use href="#i-plus"/></svg>Выбрать файлы</button>
+   </div>
+   <div id="docsList" hidden>
+    <div class="listTop"><h2 id="docsCount"></h2><button class="plain" id="moreDocs"><svg class="icon"><use href="#i-plus"/></svg>Добавить</button><button class="plain" id="clearDocs">Очистить</button></div>
+    <div id="docRows"></div>
+   </div>
+   <div class="dropNotice" id="docsNotice" hidden>Отпусти, чтобы создать PDF</div>
+  </section>
+  <section id="docsRight" class="settings">
+   <h2>Готовые PDF</h2>
+   <p id="docSummary" role="status">Каждый файл станет отдельным PDF. При желании их можно объединить.</p>
+   <button id="docsSave" class="primary" disabled><svg class="icon"><use href="#i-down"/></svg><span>Скачать PDF</span></button>
+   <button id="docsJoin" class="plain" disabled><svg class="icon"><use href="#i-merge"/></svg>К объединению</button>
+   <button id="docsShrink" class="plain" disabled><svg class="icon"><use href="#i-compress"/></svg>К сжатию</button>
+   <div class="docTip"><b>Перед отправкой</b><p>Проверь PDF кнопкой с глазом. Оформление Word и PowerPoint может измениться, особенно формулы, таблицы и диаграммы.</p></div>
+  </section>
+ </div>
+ <div class="foot"><svg class="icon"><use href="#i-lock"/></svg>Обработка на устройстве. Документы не отправляются на сервер.</div>
+</main>
+<dialog id="installHelp" aria-labelledby="installTitle">
+ <div class="dialogBar"><h2 id="installTitle">Установить «Лист»</h2><button class="plain exit" aria-label="Закрыть"><svg class="icon"><use href="#i-close"/></svg></button></div>
+ <div class="guide"><p id="installExplain"></p><p id="cacheState" role="status"></p><p>После первого запуска с интернетом приложение может работать офлайн. Сохрани результаты до закрытия окна.</p></div>
+</dialog>
+
+<template id="row">
+ <article>
+  <button class="mini" title="Открыть просмотр" aria-label="Открыть просмотр"><span>PDF</span></button>
+  <div class="middle">
+   <div class="field"><input class="name" type="text" maxlength="105" spellcheck="false" aria-label="Имя файла без расширения"><span>.pdf</span><button class="edit plain" title="Переименовать" aria-label="Переименовать"><svg class="icon"><use href="#i-edit"/></svg></button></div>
+   <div class="info"></div><div class="details" hidden></div>
+  </div>
+  <div class="actions">
+   <button class="plain peek" title="Посмотреть" aria-label="Посмотреть"><svg class="icon"><use href="#i-eye"/></svg></button>
+   <button class="save plain" title="Скачать копию" aria-label="Скачать копию"><svg class="icon"><use href="#i-down"/></svg></button>
+   <button class="remove plain" title="Убрать из списка" aria-label="Убрать из списка"><svg class="icon"><use href="#i-close"/></svg></button>
+  </div>
+ </article>
+</template>
+<dialog id="helpBox" aria-labelledby="helpTitle">
+ <div class="dialogBar"><h2 id="helpTitle">Как пользоваться</h2><button class="plain exit" aria-label="Закрыть"><svg class="icon"><use href="#i-close"/></svg></button></div>
+ <div class="guide">
+  <h3>Офлайн и конфиденциальность</h3><p>«Лист» работает на устройстве. В офлайн-кэш попадают только файлы приложения. Документы и их имена не загружаются на GitHub. При посещении сайта хостинг GitHub Pages регистрирует IP-адрес. Чтобы установить приложение, нажми «Установить» вверху страницы.</p><h3>Из файла в PDF</h3>
+<p>Во вкладке «Файл в PDF» выбери DOCX, PPTX, TXT или Markdown. Каждый документ преобразуется отдельно. Для старых DOC и PPT сначала сохрани копию как DOCX или PPTX. Файлы с паролем не поддерживаются.</p>
+<p>Текст переносится с доступным шрифтом. Таблицы и формулы Word упрощаются, а колонтитулы, сложная графика, анимация и внешние изображения могут не попасть в PDF. Один слайд — одна страница. Проверь результат в просмотре.</p>
+
+<h3>Объединение и порядок страниц</h3>
+<p>Во вкладке «Объединить PDF» открой один или несколько файлов. Можно также перенести документы из других вкладок «Листа». Стрелки у названия двигают весь файл, стрелки под миниатюрой двигают одну страницу. На компьютере их можно перетаскивать мышью.</p>
+<p>Цифра на миниатюре — номер страницы в текущем списке. Под ней указаны исходный файл и номер страницы в нём. Нажми на миниатюру для просмотра. Поворот и удаление можно отменить.</p>
+<h3>Как извлечь страницы</h3>
+<p>Отметь нужные страницы галочками или введи номера через запятую, например 2–5, 8. Копии сохраняются в порядке миниатюр. Для одного документа нажми «Скачать PDF», для отдельных PDF выбери «По странице в ZIP».</p>
+<p>Страницы копируются без повторного сжатия. Сборка создаёт новый документ. Закладки, внутренние ссылки, интерактивные формы и цифровые подписи могут не сохраниться. Для файлов с паролем нужна незашифрованная копия.</p>
+
+<h3>Фото в PDF</h3>
+<p>Перетащи снимки в окно, вставь их из буфера обмена или нажми «Выбрать фото». Каждое фото станет отдельной страницей. Стрелки меняют порядок, круговая стрелка поворачивает снимок. На компьютере страницы можно перетаскивать мышью.</p>
+<p>Нажми на миниатюру, чтобы проверить страницу в PDF. Если нужен файл без белых полей, выбери формат «По фото» и поля «Нет». Фото обрабатываются на устройстве и сохраняются в PDF как JPEG.</p>
+<p>«Скачать PDF» сохранит документ с выбранным именем. «Перейти к сжатию» добавит его в список PDF. Снимки останутся во вкладке «Фото в PDF», пока ты не закроешь или не обновишь окно.</p>
+
+  <h3>Сжатие</h3>
+  <p>Добавь PDF кнопкой, перетащи мышью или вставь из буфера обмена. Выбери степень сжатия и нажми «Сжать PDF». Для повторной попытки используются оригиналы.</p>
+  <p>Лимит в МБ действует на каждый файл отдельно. Если нужно, приложение снизит качество сильнее выбранного режима. Если размер всё равно больше лимита, появится предупреждение. 1 МБ равен 1 000 000 байт.</p>
+  <h3>Просмотр и скачивание</h3>
+  <p>Нажми на значок глаза, чтобы пролистать страницы и проверить качество. Значок карандаша позволяет переименовать копию. Расширение .pdf добавится автоматически.</p>
+  <p>Стрелка вниз скачивает один файл. Можно просто поменять имя и сразу скачать PDF без сжатия. Для нескольких файлов есть общий ZIP. При совпадении имён добавится номер.</p>
+  <h3>Что изменится</h3>
+  <p>Приложение уменьшает размер встроенных фотографий и других совместимых изображений с потерей части деталей. Печатный текст остаётся текстом. Если сжатие увеличило бы файл, сохраняется исходная версия.</p>
+  <p>Для PDF с паролем, электронной подписью или редкими форматами изображений сжатие может быть недоступно. Храни важные оригиналы отдельно. Вкладка работает без интернета и не хранит файлы после закрытия.</p>
+  <details><summary>Библиотеки и лицензии</summary><pre>
+pdf-lib 1.17.1
+MIT License
+
+Copyright (c) 2019 Andrew Dillon
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+@pdf-lib/upng 1.0.1
+MIT License
+
+Copyright (c) 2017 Photopea
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+@pdf-lib/standard-fonts 1.0.0
+MIT License
+
+Copyright (c) 2018 Andrew Dillon
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+pako 1.0.11
+(The MIT License)
+
+Copyright (C) 2014-2017 by Vitaly Puzrin and Andrei Tuputcyn
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+tslib 1.14.1
+/*! *****************************************************************************
+Copyright (c) Microsoft Corporation.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot; AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
+AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
+OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
+***************************************************************************** */
+
+
+Copyright (c) Microsoft Corporation.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot; AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
+AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
+OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
+
+pdfjs-dist 6.5.438
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      &quot;License&quot; shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      &quot;Licensor&quot; shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      &quot;Legal Entity&quot; shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      &quot;control&quot; means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      &quot;You&quot; (or &quot;Your&quot;) shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      &quot;Source&quot; form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      &quot;Object&quot; form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      &quot;Work&quot; shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      &quot;Derivative Works&quot; shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      &quot;Contribution&quot; shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, &quot;submitted&quot;
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as &quot;Not a Contribution.&quot;
+
+      &quot;Contributor&quot; shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a &quot;NOTICE&quot; text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an &quot;AS IS&quot; BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+@pdf-lib/fontkit 1.1.1 (Andrew Dillon, MIT) · fontkit
+MIT License
+
+Copyright (c) 2014-present Devon Govett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+DejaVu Sans 2.37
+Fonts are (c) Bitstream (see below). DejaVu changes are in public domain.
+Glyphs imported from Arev fonts are (c) Tavmjong Bah (see below)
+
+
+Bitstream Vera Fonts Copyright
+------------------------------
+
+Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. Bitstream Vera is
+a trademark of Bitstream, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of the fonts accompanying this license (&quot;Fonts&quot;) and associated
+documentation files (the &quot;Font Software&quot;), to reproduce and distribute the
+Font Software, including without limitation the rights to use, copy, merge,
+publish, distribute, and/or sell copies of the Font Software, and to permit
+persons to whom the Font Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright and trademark notices and this permission notice shall
+be included in all copies of one or more of the Font Software typefaces.
+
+The Font Software may be modified, altered, or added to, and in particular
+the designs of glyphs or characters in the Fonts may be modified and
+additional glyphs or characters may be added to the Fonts, only if the fonts
+are renamed to names not containing either the words &quot;Bitstream&quot; or the word
+&quot;Vera&quot;.
+
+This License becomes null and void to the extent applicable to Fonts or Font
+Software that has been modified and is distributed under the &quot;Bitstream
+Vera&quot; names.
+
+The Font Software may be sold as part of a larger software package but no
+copy of one or more of the Font Software typefaces may be sold by itself.
+
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT,
+TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL BITSTREAM OR THE GNOME
+FOUNDATION BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING
+ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF
+THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE
+FONT SOFTWARE.
+
+Except as contained in this notice, the names of Gnome, the Gnome
+Foundation, and Bitstream Inc., shall not be used in advertising or
+otherwise to promote the sale, use or other dealings in this Font Software
+without prior written authorization from the Gnome Foundation or Bitstream
+Inc., respectively. For further information, contact: fonts at gnome dot
+org.
+
+Arev Fonts Copyright
+------------------------------
+
+Copyright (c) 2006 by Tavmjong Bah. All Rights Reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the fonts accompanying this license (&quot;Fonts&quot;) and
+associated documentation files (the &quot;Font Software&quot;), to reproduce
+and distribute the modifications to the Bitstream Vera Font Software,
+including without limitation the rights to use, copy, merge, publish,
+distribute, and/or sell copies of the Font Software, and to permit
+persons to whom the Font Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright and trademark notices and this permission notice
+shall be included in all copies of one or more of the Font Software
+typefaces.
+
+The Font Software may be modified, altered, or added to, and in
+particular the designs of glyphs or characters in the Fonts may be
+modified and additional glyphs or characters may be added to the
+Fonts, only if the fonts are renamed to names not containing either
+the words &quot;Tavmjong Bah&quot; or the word &quot;Arev&quot;.
+
+This License becomes null and void to the extent applicable to Fonts
+or Font Software that has been modified and is distributed under the 
+&quot;Tavmjong Bah Arev&quot; names.
+
+The Font Software may be sold as part of a larger software package but
+no copy of one or more of the Font Software typefaces may be sold by
+itself.
+
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL
+TAVMJONG BAH BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Except as contained in this notice, the name of Tavmjong Bah shall not
+be used in advertising or otherwise to promote the sale, use or other
+dealings in this Font Software without prior written authorization
+from Tavmjong Bah. For further information, contact: tavmjong @ free
+. fr.
+
+TeX Gyre DJV Math
+-----------------
+Fonts are (c) Bitstream (see below). DejaVu changes are in public domain.
+
+Math extensions done by B. Jackowski, P. Strzelczyk and P. Pianowski
+(on behalf of TeX users groups) are in public domain.
+
+Letters imported from Euler Fraktur from AMSfonts are (c) American
+Mathematical Society (see below).
+Bitstream Vera Fonts Copyright
+Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. Bitstream Vera
+is a trademark of Bitstream, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of the fonts accompanying this license (“Fonts”) and associated
+documentation
+files (the “Font Software”), to reproduce and distribute the Font Software,
+including without limitation the rights to use, copy, merge, publish,
+distribute,
+and/or sell copies of the Font Software, and to permit persons  to whom
+the Font Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright and trademark notices and this permission notice
+shall be
+included in all copies of one or more of the Font Software typefaces.
+
+The Font Software may be modified, altered, or added to, and in particular
+the designs of glyphs or characters in the Fonts may be modified and
+additional
+glyphs or characters may be added to the Fonts, only if the fonts are
+renamed
+to names not containing either the words “Bitstream” or the word “Vera”.
+
+This License becomes null and void to the extent applicable to Fonts or
+Font Software
+that has been modified and is distributed under the “Bitstream Vera”
+names.
+
+The Font Software may be sold as part of a larger software package but
+no copy
+of one or more of the Font Software typefaces may be sold by itself.
+
+THE FONT SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT,
+TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL BITSTREAM OR THE GNOME
+FOUNDATION
+BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL,
+SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN
+ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR
+INABILITY TO USE
+THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+Except as contained in this notice, the names of GNOME, the GNOME
+Foundation,
+and Bitstream Inc., shall not be used in advertising or otherwise to promote
+the sale, use or other dealings in this Font Software without prior written
+authorization from the GNOME Foundation or Bitstream Inc., respectively.
+For further information, contact: fonts at gnome dot org.
+
+AMSFonts (v. 2.2) copyright
+
+The PostScript Type 1 implementation of the AMSFonts produced by and
+previously distributed by Blue Sky Research and Y&amp;Y, Inc. are now freely
+available for general use. This has been accomplished through the
+cooperation
+of a consortium of scientific publishers with Blue Sky Research and Y&amp;Y.
+Members of this consortium include:
+
+Elsevier Science IBM Corporation Society for Industrial and Applied
+Mathematics (SIAM) Springer-Verlag American Mathematical Society (AMS)
+
+In order to assure the authenticity of these fonts, copyright will be
+held by
+the American Mathematical Society. This is not meant to restrict in any way
+the legitimate use of the fonts, such as (but not limited to) electronic
+distribution of documents containing these fonts, inclusion of these fonts
+into other public domain or commercial font collections or computer
+applications, use of the outline data to create derivative fonts and/or
+faces, etc. However, the AMS does require that the AMS copyright notice be
+removed from any derivative versions of the fonts which have been altered in
+any way. In addition, to ensure the fidelity of TeX documents using Computer
+Modern fonts, Professor Donald Knuth, creator of the Computer Modern faces,
+has requested that any alterations which yield different font metrics be
+given a different name.
+
+$Id$
+</pre></details>
+ </div>
+</dialog>
+<dialog id="viewer" aria-label="Просмотр PDF">
+ <div class="dialogBar"><b id="viewName"></b><button class="plain exit" aria-label="Закрыть"><svg class="icon"><use href="#i-close"/></svg></button></div>
+ <div class="controls">
+  <div id="versions"><button id="before" aria-pressed="false">Оригинал</button><button id="after" aria-pressed="true">Копия</button></div>
+  <div class="nav"><button id="prev" class="plain" aria-label="Предыдущая страница"><svg class="icon"><use href="#i-left"/></svg></button><span id="pageNo"></span><button id="next" class="plain" aria-label="Следующая страница"><svg class="icon"><use href="#i-right"/></svg></button></div>
+  <div class="nav"><button id="less" class="plain" aria-label="Уменьшить"><svg class="icon"><use href="#i-minus"/></svg></button><span id="zoom"></span><button id="more" class="plain" aria-label="Увеличить"><svg class="icon"><use href="#i-plus"/></svg></button></div>
+ </div>
+ <div id="viewport"><canvas id="canvas"></canvas><div id="loading" role="status">Открываю…</div></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="./lib.js" integrity="sha256-tgFZHnBgtbOxqNI9ojfEcZKqsZmh7wMLmW2wr821jlU="></script>
+<script src="./view.js" integrity="sha256-Wuf5zLk1pexjUtvNtwhUVqyR/vTR44I4Qs+VQpcVeoA="></script>
+<script src="./worker.js" integrity="sha256-LG7ugIGPKxKNop06rbYoqcNMS2/ZbjmA/gkba81WqDI="></script>
+<script src="./fontkit.js" integrity="sha256-WUWPLkWeyHYaS7Ayj8WG5qXMMB07CiHHrtgcspdXdoY="></script>
+<script src="./regular.js" integrity="sha256-kGw6RCiEPhDFcUzby4U4E8HhalXo85qhpEP46DM4QKs="></script>
+<script src="./bold.js" integrity="sha256-nz7RYEli2a/rRHOIExtqRJQaG7hm07qMqa6oFDW7/sg="></script>
+<script id="workerCode" type="text/plain">'use strict';
+const {PDFDocument,PDFRawStream,PDFName,PDFArray,PDFDict,PDFNumber,PDFInvalidObject}=PDFLib;
+const key=s=>PDFName.of(s);
+const field=(d,s)=>d.lookup(key(s));
+const number=(d,s)=>field(d,s)?.asNumber?.();
+const pageCap=32e6;
+const profiles={soft:[2750,.875],normal:[1800,.735],small:[1360,.59]};
+function status(fraction,description,pages){
+ postMessage({type:'progress',fraction,description,pages})
+}
+function skip(s){const e=new Error(s);e.notice=s;throw e}
+function imageInfo(ref,raw){
+ if(!(raw instanceof PDFRawStream))return;
+ const d=raw.dict;
+ if(String(field(d,'Subtype'))!='/Image'||number(d,'BitsPerComponent')!==8)return;
+ if(['Mask','SMask','ImageMask','Decode','F','Alternates','OPI','SMaskInData'].some(k=>d.has(key(k))))return;
+ let filter=field(d,'Filter'),param=field(d,'DecodeParms'),cs=field(d,'ColorSpace');
+ if(filter instanceof PDFArray){if(filter.size()!==1)return;filter=filter.lookup(0)}
+ if(param instanceof PDFArray)param=param.lookup(0);
+ if(!(param instanceof PDFDict))param=null;
+ if(cs instanceof PDFArray && String(cs.lookup(0))==='/ICCBased'){
+   const icc=cs.lookup(1);
+   const count=number(icc.dict,'N');
+   cs=count===3?'/DeviceRGB':count===1?'/DeviceGray':'';
+ }
+ let channels=String(cs)==='/DeviceRGB'?3:String(cs)==='/DeviceGray'?1:0;
+ const w=number(d,'Width'),h=number(d,'Height');
+ if(!channels||!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w*h>pageCap||Math.max(w,h)>16384)return;
+ if(w*h<14000||raw.contents.length<3500)return;
+ const jpeg=String(filter)==='/DCTDecode',flate=String(filter)==='/FlateDecode';
+ if(!jpeg&&!flate&&filter!=null)return;
+ if(jpeg && param && number(param,'ColorTransform')===0)return;
+ const predictor=param?number(param,'Predictor')||1:1;
+ return {ref,raw,w,h,channels,jpeg,flate,predictor}
+}
+async function inflate(bytes,size){
+ const reader=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate')).getReader();
+ const out=new Uint8Array(size);
+ let at=0;
+ try{
+  while(true){
+   const {done,value}=await reader.read();
+   if(done)break;
+   if(at+value.length>size)throw Error('length');
+   out.set(value,at);at+=value.length
+  }
+  if(at!==size)throw Error('length');
+  return out
+ }finally{reader.cancel().catch(()=>{})}
+}
+function unfilter(a,row,rows,n,p){
+ if(p===1)return a;
+ const png=p>=10&&p<=15;
+ if(!png&&p!==2)throw Error('predictor');
+ let k=0,i=0;
+ for(let y=0;y<rows;y++){
+  const type=png?a[k++]:1;
+  if(type>4)throw Error('filter');
+  for(let x=0;x<row;x++,i++){
+   const l=x>=n?a[i-n]:0,u=y?a[i-row]:0,v=x>=n&&y?a[i-row-n]:0;
+   let t=0;
+   if(type===1)t=l;
+   else if(type===2)t=u;
+   else if(type===3)t=(l+u)>>1;
+   else if(type===4){
+    const est=l+u-v,pl=Math.abs(est-l),pu=Math.abs(est-u),pv=Math.abs(est-v);
+    t=pl<=pu&&pl<=pv?l:pu<=pv?u:v
+   }
+   a[i]=a[k++]+t
+  }
+ }
+ return a
+}
+async function openImage({raw,w,h,channels,jpeg,flate,predictor}){
+ if(jpeg){
+  const file=new Blob([raw.contents],{type:'image/jpeg'});
+  const bm=await createImageBitmap(file,{imageOrientation:'none',colorSpaceConversion:'none'});
+  if(bm.width!==w||bm.height!==h){bm.close();throw Error('size')}
+  return bm;
+ }
+ const len=(w*channels+(predictor>=10?1:0))*h;
+ let buf=flate?await inflate(raw.contents,len):raw.contents;
+ if(buf.length!==len)throw Error('length');
+ if(flate)buf=unfilter(buf,w*channels,h,channels,predictor);
+ const image=new ImageData(w,h),pixels=image.data;
+ for(let i=0,k=0;i<pixels.length;i+=4,k+=channels){
+  pixels[i]=buf[k];pixels[i+1]=buf[k+(channels===1?0:1)];pixels[i+2]=buf[k+channels-1];pixels[i+3]=255
+ }
+ return createImageBitmap(image)
+}
+async function encode(info,ctx,maxEdge,quality){
+ const {raw,w,h}=info;
+ const ratio=Math.min(1,maxEdge/Math.max(w,h));
+ const iw=Math.max(1,Math.round(w*ratio)),ih=Math.max(1,Math.round(h*ratio));
+ const bitmap=await openImage(info);
+ let canvas;
+ try{
+  canvas=new OffscreenCanvas(iw,ih);
+  const c=canvas.getContext('2d',{alpha:false});
+  c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+  c.drawImage(bitmap,0,0,iw,ih)
+ }finally{bitmap.close()}
+ let result;
+ try{result=await canvas.convertToBlob({type:'image/jpeg',quality})}
+ finally{canvas.width=canvas.height=1}
+ if(result.type!=='image/jpeg'||result.size>=raw.contents.length-32)return raw;
+ const bytes=new Uint8Array(await result.arrayBuffer()),d=raw.dict.clone(ctx);
+ d.set(key('Width'),PDFNumber.of(iw));d.set(key('Height'),PDFNumber.of(ih));
+ d.set(key('Filter'),key('DCTDecode'));d.set(key('ColorSpace'),key('DeviceRGB'));
+ d.set(key('Length'),PDFNumber.of(bytes.length));
+ for(const k of ['DecodeParms','DP','DL','Length1'])d.delete(key(k));
+ return PDFRawStream.of(d,bytes)
+}
+async function shrink(file,settings){
+ status(.01,'Читаю PDF…');
+ const input=await file.arrayBuffer();
+ const magic=new TextDecoder('latin1').decode(new Uint8Array(input,0,Math.min(input.byteLength,1024)));
+ if(!magic.includes('%PDF-'))skip('Файл не похож на PDF. Проверь оригинал.');
+ let doc;
+ try{doc=await PDFDocument.load(input,{updateMetadata:false,throwOnInvalidObject:false})}
+ catch(e){
+  if(/encrypt|password/i.test(e.message))skip('PDF защищён. Для сжатия нужна копия без пароля.');
+  skip('Не удалось открыть PDF. Проверь, что файл целый.')
+ }
+ const pages=doc.getPageCount(),ctx=doc.context,images=[];
+ if(!pages)skip('Нет страниц для сжатия.');
+ status(.04,'Проверяю страницы…',pages);
+ for(const [ref,obj] of ctx.enumerateIndirectObjects()){
+  if(obj instanceof PDFInvalidObject)skip('В PDF повреждена структура. Сохрани его заново.');
+  if(obj instanceof PDFDict && (obj.has(key('ByteRange'))||obj.get(key('Type'))===key('Sig')||obj.has(key('DocMDP'))))skip('Нашёл электронную подпись. Сжатие нарушит её, доступен оригинал.');
+  try{const img=imageInfo(ref,obj);if(img)images.push(img)}catch{}
+ }
+ const max=settings.limit;
+ let [edge,q]=profiles[settings.level];
+ let best=null,smallest=file.size,pass=0,unreadable=0;
+ const repeats=max&&images.length?5:1;
+ for(;pass<repeats;pass++){
+  const start=pass===0?.04:1-.37*Math.pow(.48,pass-1);
+  const end=repeats===1?.96:1-.37*Math.pow(.48,pass);
+  let imgBytes=0;unreadable=0;
+  for(let i=0;i<images.length;i++){
+   const a=images[i];
+   status(start+(end-start)*i/images.length,(pass?'Подбираю размер · ':'Сжимаю · ')+(i+1)+' из '+images.length);
+   let stream;
+   try{stream=await encode(a,ctx,edge,q)}
+   catch{stream=a.raw;unreadable++}
+   ctx.assign(a.ref,stream);imgBytes+=stream.contents.length
+  }
+  status(end,'Сохраняю PDF…');
+  const bytes=await doc.save({useObjectStreams:true,addDefaultPage:false,updateFieldAppearances:false,objectsPerTick:120});
+  if(bytes.length<smallest){
+   best=new Blob([bytes],{type:'application/pdf'});smallest=best.size
+  }
+  if(!max||smallest<=max||!imgBytes||unreadable===images.length||(edge<=900&&q<=.38))break;
+  const fixed=Math.max(0,bytes.length-imgBytes);
+  const ratio=Math.max(.08,Math.min(.94,(max*.976-fixed)/imgBytes));
+  const nextEdge=Math.round(edge*Math.pow(ratio,.38));
+  edge=Math.max(900,nextEdge);
+  q=Math.max(.38,q-Math.max(.025,-Math.log(ratio)*.19));
+ }
+ status(.995,'Проверяю результат…');
+ if(best){
+  const check=await PDFDocument.load(await best.arrayBuffer(),{updateMetadata:false});
+  if(check.getPageCount()!==pages)skip('Не удалось сохранить все страницы. Доступен оригинал.')
+ }
+ postMessage({type:'done',output:best||file,pages,over:!!max&&smallest>max,changed:!!best,images:images.length,untouched:images.length===unreadable})
+}
+self.onmessage=async e=>{
+ try{
+  if(typeof OffscreenCanvas!=='function'||typeof createImageBitmap!=='function')skip('Для сжатия открой этот файл в свежей версии Edge или Chrome.');
+  await shrink(e.data.file,e.data.settings)
+ }catch(err){
+  postMessage({type:'error',message:err.notice||'Не получилось сжать этот PDF. Проверь файл или попробуй открыть его отдельно.'})
+ }
+}
+</script>
+<script src="./app.js" integrity="sha256-jbSZ0LNOtfe63IH0hPlR1p9HCwF1RY29ylxHcCwE5Zg="></script>
+</body></html>

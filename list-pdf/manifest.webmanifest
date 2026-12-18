@@ -1,0 +1,55 @@
+{
+  "id": "./",
+  "name": "Лист — инструменты PDF",
+  "short_name": "Лист",
+  "lang": "ru",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "description": "Обработка PDF на устройстве. Документы Word, презентации и фото в PDF, объединение, разделение и сжатие.",
+  "display": "standalone",
+  "theme_color": "#006954",
+  "background_color": "#f6f8f6",
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "./mask-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Файл в PDF",
+      "url": "./#docs"
+    },
+    {
+      "name": "Фото в PDF",
+      "url": "./#photos"
+    },
+    {
+      "name": "Объединить PDF",
+      "url": "./#merge"
+    },
+    {
+      "name": "Сжать PDF",
+      "url": "./#pdf"
+    }
+  ]
+}
