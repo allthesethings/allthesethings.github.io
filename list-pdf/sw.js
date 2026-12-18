@@ -1,7 +1,7 @@
 'use strict';
 const ROOT=self.registration.scope;
 const FAMILY='list-pdf-static:'+new URL(ROOT).pathname+':';
-const VERSION=FAMILY+'97b2536d839f9094cc5e';
+const VERSION=FAMILY+'0329cf9199191192ec50';
 const APP=["app.js", "bold.js", "fontkit.js", "icon-180.png", "icon-192.png", "icon-512.png", "index.html", "lib.js", "manifest.webmanifest", "mask-512.png", "regular.js", "view.js", "worker.js"];
 const allowed=new Set(APP.map(path=>new URL(path,ROOT).href));
 self.addEventListener('install',event=>event.waitUntil((async()=>{

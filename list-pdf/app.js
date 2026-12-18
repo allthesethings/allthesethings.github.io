@@ -937,7 +937,7 @@ const convertOffice=(()=>{
   return node.getAttribute(name)??[...node.attributes].find(a=>a.localName===name)?.value??fallback
  }
  const val=(node,name,fallback='')=>attr(child(node,name),'val',fallback);
- const textOf=(node)=>all(node,'t').map(t=>t.textContent).join('');
+ const textOf=(node)=>all(node,'t').filter(t=>!t.childElementCount).map(t=>t.textContent).join('');
  const decoder=new TextDecoder();
  const suffix=f=>f.name.split('.').at(-1).toLowerCase();
  const officeLimit=96*1024*1024;
@@ -1201,7 +1201,7 @@ function documentFlow(ctx,format={}){
    for(const node of children(first(data,'ptLst'),'pt')){
     nodes.set(attr(node,'modelId'),textOf(node).trim())
    }
-   for(const e of children(first(data,'cxnLst'),'cxn')){
+   for(const e of children(first(data,'cxnLst'),'cxn').sort((a,b)=>+attr(a,'srcOrd')-attr(b,'srcOrd'))){
     if(attr(e,'type','parOf')!=='parOf')continue;
     const from=attr(e,'srcId'),to=attr(e,'destId');
     if(!edges.has(from))edges.set(from,[]);
@@ -1352,7 +1352,7 @@ async function slidesFile(ctx,archive){
      if(height<=maxH)break;
      factor*=Math.min(.94,Math.sqrt(maxH/height))
     }
-    let y=box.y+inset+Math.max(0,maxH-height)*(anchor==='b'?1:anchor==='ctr'||isTitle?.5:0);
+    let y=box.y+inset+Math.max(0,maxH-height)*(anchor==='b'?1:(anchor==='ctr'||isTitle?0.5:0));
     for(const l of lines){ctx.drawLine(page,l.line,box.x+inset,y,maxW,l.align);y+=l.h}
    }
    async function shapes(tree,tx,depth){
